@@ -1,0 +1,329 @@
+{
+  "games": 8,
+  "layouts": 2,
+  "inGameDepthStatistics": {
+    "notSamePublicPositions": true,
+    "PikaUCIDepthNotEquivalent": true,
+    "groups": {
+      "candidate": {
+        "requests": 236,
+        "depth": {
+          "n": 236,
+          "median": 3,
+          "p10": 3,
+          "p90": 4,
+          "min": 2,
+          "max": 7
+        },
+        "mainDepth": {
+          "n": 236,
+          "median": 4,
+          "p10": 4,
+          "p90": 5,
+          "min": 3,
+          "max": 8
+        },
+        "completedDepth": {
+          "n": 236,
+          "median": 3,
+          "p10": 2,
+          "p90": 4,
+          "min": 2,
+          "max": 7
+        },
+        "fullRootDepth": {
+          "n": 236,
+          "median": 3,
+          "p10": 2,
+          "p90": 4,
+          "min": 2,
+          "max": 7
+        },
+        "selDepth": {
+          "n": 236,
+          "median": 12,
+          "p10": 10,
+          "p90": 13,
+          "min": 10,
+          "max": 16
+        },
+        "threads": {
+          "n": 236,
+          "median": 4,
+          "p10": 4,
+          "p90": 4,
+          "min": 4,
+          "max": 4
+        },
+        "samples": {
+          "n": 236,
+          "median": 15,
+          "p10": 15,
+          "p90": 15,
+          "min": 15,
+          "max": 15
+        },
+        "elapsedMs": {
+          "n": 236,
+          "median": 1937.0627325000241,
+          "p10": 1936.3089519999921,
+          "p90": 1937.7948190000025,
+          "min": 1935.6806870000146,
+          "max": 1941.491459999932
+        },
+        "nativeNPS": {
+          "n": 236,
+          "median": 587742.2741140383,
+          "p10": 517660.3187850483,
+          "p90": 799330.3968726724,
+          "min": 457154.1450641176,
+          "max": 1064574.1026892215
+        }
+      },
+      "control": {
+        "requests": 93,
+        "depth": {
+          "n": 93,
+          "median": 4,
+          "p10": 3,
+          "p90": 5,
+          "min": 3,
+          "max": 6
+        },
+        "mainDepth": {
+          "n": 93,
+          "median": 4,
+          "p10": 4,
+          "p90": 5,
+          "min": 3,
+          "max": 7
+        },
+        "completedDepth": {
+          "n": 93,
+          "median": 3,
+          "p10": 2,
+          "p90": 4,
+          "min": 2,
+          "max": 6
+        },
+        "fullRootDepth": {
+          "n": 93,
+          "median": 3,
+          "p10": 2,
+          "p90": 4,
+          "min": 2,
+          "max": 6
+        },
+        "selDepth": {
+          "n": 93,
+          "median": 12,
+          "p10": 10,
+          "p90": 13,
+          "min": 10,
+          "max": 15
+        },
+        "threads": {
+          "n": 93,
+          "median": 4,
+          "p10": 4,
+          "p90": 4,
+          "min": 4,
+          "max": 4
+        },
+        "samples": {
+          "n": 93,
+          "median": 15,
+          "p10": 15,
+          "p90": 15,
+          "min": 15,
+          "max": 15
+        },
+        "elapsedMs": {
+          "n": 93,
+          "median": 1937.1291300000012,
+          "p10": 1936.4015170000494,
+          "p90": 1937.7264859999996,
+          "min": 1935.962605000008,
+          "max": 1938.7891499999678
+        },
+        "nativeNPS": {
+          "n": 93,
+          "median": 529751.2034828744,
+          "p10": 447030.01578859636,
+          "p90": 748676.7975723651,
+          "min": 415598.1995745158,
+          "max": 1043168.6950058806
+        }
+      },
+      "pika": {
+        "requests": 144,
+        "depth": {
+          "n": 144,
+          "median": 23,
+          "p10": 14,
+          "p90": 245,
+          "min": 8,
+          "max": 245
+        },
+        "mainDepth": {
+          "n": 0
+        },
+        "completedDepth": {
+          "n": 0
+        },
+        "fullRootDepth": {
+          "n": 0
+        },
+        "selDepth": {
+          "n": 144,
+          "median": 13.5,
+          "p10": 2,
+          "p90": 32,
+          "min": 2,
+          "max": 48
+        },
+        "threads": {
+          "n": 144,
+          "median": 4,
+          "p10": 4,
+          "p90": 4,
+          "min": 4,
+          "max": 4
+        },
+        "samples": {
+          "n": 0
+        },
+        "elapsedMs": {
+          "n": 144,
+          "median": 1959.255181000015,
+          "p10": 6.371316000004299,
+          "p90": 1960.1567289999803,
+          "min": 5.0050219999975525,
+          "max": 1961.2491730000183
+        },
+        "nativeNPS": {
+          "n": 144,
+          "median": 4281279.627270588,
+          "p10": 185982.1107985025,
+          "p90": 7047544.530906751,
+          "min": 129505.19500719127,
+          "max": 13243491.400704958
+        }
+      }
+    },
+    "pikaDurationSplit": {
+      "basis": "All rawUCIreports retained; split by objective1000ms wall threshold. Even sustained UCIdepth is not complete walked plies or equivalent to Mistdepth.",
+      "sustained": {
+        "requests": 112,
+        "depth": {
+          "n": 112,
+          "median": 19.5,
+          "p10": 14,
+          "p90": 29,
+          "min": 8,
+          "max": 245
+        }
+      },
+      "short": {
+        "requests": 32,
+        "depth": {
+          "n": 32,
+          "median": 245,
+          "p10": 245,
+          "p90": 245,
+          "min": 245,
+          "max": 245
+        }
+      }
+    }
+  },
+  "schedulerOnly": true,
+  "rootOrderingChanged": false,
+  "adjudicationChanged": false,
+  "conservativeCompetitionReview": {
+    "internal": {
+      "wins": 3,
+      "draws": 0,
+      "losses": 1,
+      "unresolved": 0,
+      "possibleScoreRate": [
+        0.75,
+        0.75
+      ],
+      "statisticalConfidenceInterval": false
+    },
+    "candidatePika": {
+      "wins": 0,
+      "draws": 0,
+      "losses": 4,
+      "unresolved": 0,
+      "possibleScoreRate": [
+        0,
+        0
+      ],
+      "statisticalConfidenceInterval": false
+    }
+  },
+  "competitionReview": {
+    "machineDrawsWithEarlierUnsupportedCycles": [],
+    "basis": "Conservative manual competition-rule review flag only, not proof of long-chase liability or a rejudgment. Frozen machine ledger unchanged."
+  },
+  "requestMetrics": {
+    "appliedMoves": 473,
+    "candidateRequests": 236,
+    "hiddenRequests": 236,
+    "knownRequests": 0,
+    "threadCounts": {
+      "4": 236
+    },
+    "deadlineStops": 0,
+    "fallbacks": 0,
+    "maxElapsedMs": 1961.2491730000183,
+    "fixturePreparationMs": {
+      "median": 20.163831000041682,
+      "max": 72.15958300000057
+    }
+  },
+  "summary": {
+    "internal": {
+      "finished": 4,
+      "wins": 3,
+      "draws": 0,
+      "losses": 1,
+      "technicalFailures": 0,
+      "cleanupFailures": 0,
+      "unresolved": 0,
+      "scoreRate": 0.75,
+      "normal": {
+        "wins": 3,
+        "draws": 0,
+        "losses": 1
+      },
+      "possibleScoreRate": [
+        0.75,
+        0.75
+      ]
+    },
+    "candidatePika": {
+      "finished": 4,
+      "wins": 0,
+      "draws": 0,
+      "losses": 4,
+      "technicalFailures": 0,
+      "cleanupFailures": 0,
+      "unresolved": 0,
+      "scoreRate": 0,
+      "normal": {
+        "wins": 0,
+        "draws": 0,
+        "losses": 4
+      },
+      "possibleScoreRate": [
+        0,
+        0
+      ]
+    }
+  },
+  "defaultChanged": false,
+  "priorGamesMixed": false
+}

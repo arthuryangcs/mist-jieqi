@@ -1,0 +1,8 @@
+{
+  "privateLedgerSha256": "e4b5d504ba70f35e354bdc819cfd9cdc34ad90fa12fd671f9abfe63b6550c588",
+  "publicLedgerSha256": "b41563dab4b27d3932ca5d97ec1313e52fdf716038c2dcd39d9bc7f8bedbadcc",
+  "gameAndParameterPayloadSha256": "90ac433a1f2776bc0b0a1894794baec0c3f3a2e7405a51b8ece37422a0486b4d",
+  "normalizedProjectHashKeys": 3,
+  "gamePayloadUnchanged": true,
+  "replayAndAuditRecomputed": true
+}

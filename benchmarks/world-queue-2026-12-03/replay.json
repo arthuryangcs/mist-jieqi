@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "complete": true,
+  "games": 8,
+  "moves": 473,
+  "privateChecks": 27,
+  "matchesSha256": "b41563dab4b27d3932ca5d97ec1313e52fdf716038c2dcd39d9bc7f8bedbadcc",
+  "planSha256": "3f321ebfe4d4ac24c5f489261405f5c39b2eb63db92419f39b20080c269038f8",
+  "summary": {
+    "internal": {
+      "finished": 4,
+      "wins": 3,
+      "draws": 0,
+      "losses": 1,
+      "technicalFailures": 0,
+      "cleanupFailures": 0,
+      "unresolved": 0,
+      "scoreRate": 0.75,
+      "normal": {
+        "wins": 3,
+        "draws": 0,
+        "losses": 1
+      }
+    },
+    "candidatePika": {
+      "finished": 4,
+      "wins": 0,
+      "draws": 0,
+      "losses": 4,
+      "technicalFailures": 0,
+      "cleanupFailures": 0,
+      "unresolved": 0,
+      "scoreRate": 0,
+      "normal": {
+        "wins": 0,
+        "draws": 0,
+        "losses": 4
+      }
+    }
+  }
+}

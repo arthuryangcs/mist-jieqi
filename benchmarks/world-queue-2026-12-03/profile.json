@@ -1,0 +1,284 @@
+{
+  "passed": true,
+  "intrusive": true,
+  "nodeUnitsUnchanged": true,
+  "CPUUtilizationNotMeasured": true,
+  "rows": [
+    {
+      "name": "lazy-confirm/opening/53601/0",
+      "samples": 15,
+      "worldHashes": [
+        "6a21b9ad44b2216bd7c735f26a93d9603a1d7f521fbaf0fc804feb6e1d53fd9b",
+        "8d4756f9e50f870419464139d1e583b64599ebd191573ff99706cb62c92eef78",
+        "9e41ba894748de72aa26f948a8932539a647d73a22aa32e5e4e7054d4f8fb391",
+        "95a12592ab2b15f61c735a65cb9c94f956f7a1e2f708f432f12e807935ce281c",
+        "9aabc7d287856deb09d246e8b6ea5a786bd2cb5b30baff73335d79fd7d3b7d04",
+        "a305cae33193f66199b39d02889224ffe9c0fad7d0844a1721397d87bd88037d",
+        "9bef6d3fbb84a8178fde3a11ce015db0334bcb667c935cbefafaa4fe1e7823bd",
+        "1058c43441abb716a5a400cb5516b03a0648ed6fac130ef4704ced6420e41e5e",
+        "184f5ce93e38f874233df4b13f28f0f47f80b783ca93434b56560e1e26be07df",
+        "e4f135eeff52944fdc4c00c90683ef08822c024f686955b33785b730b36fe4dd",
+        "790ca80dff32897aa1db8f2a484d81ec857e5ab2ec76977f1ebf693d6926d200",
+        "23a62a7b4f9fe2cf9195933d567aafe7794c87ee7411d245a96f8ef78596b3a7",
+        "797688d9196794aeb45f0e829b40460ea8fc53284c68e6d55459bb5c10c65407",
+        "92244d0f99152a41ec2794df87846799b0bdb2919fe2422a939f14448bfe338e",
+        "e76ba53222efdc2b81e4277ef7f5f05d6c94e127591b5ed7b64ab1f0813a7ebd"
+      ],
+      "targetDepth": 3,
+      "depth": 3,
+      "proofEarlyStop": false,
+      "rootCount": 44,
+      "comparedCount": 44,
+      "nodes": 552534,
+      "threads": 4,
+      "features": {
+        "nnueEvaluations": 503890,
+        "nnueUpdates": 1490742,
+        "fullActivityEvaluations": 503890,
+        "pressureCacheHits": 137823,
+        "pressureCacheMisses": 359415,
+        "lazyBounds": 6652,
+        "ttProbes": 32829,
+        "ttHits": 2135,
+        "canonicalClears": 1980,
+        "poolTasks": 528,
+        "windowAttempts": 0,
+        "windowFailures": 0,
+        "windowFullFallbacks": 0,
+        "lmrSearches": 0,
+        "lmrResearches": 0,
+        "nullSearches": 0,
+        "nullCutoffs": 0,
+        "nullVerifications": 0,
+        "quietQueries": 161615,
+        "quietAdded": 7549,
+        "quietSearched": 2970,
+        "criticalQuietAdded": 0
+      },
+      "equivalence": {
+        "nodesEqual": true,
+        "candidates": 44,
+        "maxDifference": 0
+      },
+      "profile": {
+        "batches": 132,
+        "interrupted": 0,
+        "batchWallMs": 1034.327002,
+        "workerBusyWallMs": 3064.61468,
+        "slotIdleWallMs": 1072.6933279999998,
+        "finishSpreadMs": 509.60412900000006,
+        "laneTasks": [
+          528,
+          528,
+          528,
+          396
+        ],
+        "laneBusyWallMs": [
+          880.5741679999999,
+          757.1894470000001,
+          904.7637460000001,
+          522.0873189999998
+        ]
+      },
+      "slotIdleFraction": 0.25927325834233605,
+      "notes": "Worker busy WALL time includespreemption; notCPUutilization or additivefunctioncost. Instrumented timing cannot establish nativeNPS gains."
+    },
+    {
+      "name": "lazy-confirm/middle/53829/52",
+      "samples": 15,
+      "worldHashes": [
+        "7f39f3adc030ce5eca0d8d59c94310a639954ecdb0d20f0a550af8e3a70d35a3",
+        "bf5e57bcefa695b111ec7bec17498d162758782f15c148973ab067e591d8635a",
+        "85442f2d926bfbb1d6c21611c1ad3da3baf16121c89fad817300a962472fcd30",
+        "7ca66aa1df84b6771c17627f996e8deeb4b59cb95e530791a2e364ab9744f608",
+        "f4bbc6e56a2bb75c00b0433008e13912401e6513c57cfa88c52e439f75f777d7",
+        "6b604210797398590567863b1a3fbd80392b430efd87d24486e02fa4fcdbe24f",
+        "75095053a0009bb6062de1d9780ad04452afb6639a5db91f1cd7574b53130cfa",
+        "cf757360a398cf34fc4f36a5e12d83567a3806ab426a0fac6d88578a5b4e5b1d",
+        "e2d6802667593bd988c3cc6ae5d4256d099e0da32972458191deb229418334e0",
+        "4695dac863dcf7e7cbef47d8f050b3e0fa9663349089cfbf180bf1961702879e",
+        "bcbdc347be4feb2f58af19be9f286974c7751c582bd1b507dcfeab2d494fda9a",
+        "217526ec4680f00f3ef2f5be88dbae40b856e4850e231f0549ac33716a8a68e4",
+        "0b405b3942aa5f15d94d3b18e14db6b8d7b857e274d3ffc1065e19790917d7e1",
+        "cb3a342ada837c9ae263aad0b133b1633bd6c78263765fddcd1971bce9440801",
+        "586b8442ec569a967abf2d98cb45adb85ab635fa348745e0b9bcdbdfc03f7f73"
+      ],
+      "targetDepth": 4,
+      "depth": 4,
+      "proofEarlyStop": false,
+      "rootCount": 34,
+      "comparedCount": 34,
+      "nodes": 747257,
+      "threads": 4,
+      "features": {
+        "nnueEvaluations": 669611,
+        "nnueUpdates": 4197379,
+        "fullActivityEvaluations": 669611,
+        "pressureCacheHits": 137715,
+        "pressureCacheMisses": 329625,
+        "lazyBounds": 202271,
+        "ttProbes": 57015,
+        "ttHits": 3207,
+        "canonicalClears": 2076,
+        "poolTasks": 544,
+        "windowAttempts": 546,
+        "windowFailures": 36,
+        "windowFullFallbacks": 0,
+        "lmrSearches": 14085,
+        "lmrResearches": 36,
+        "nullSearches": 6,
+        "nullCutoffs": 0,
+        "nullVerifications": 0,
+        "quietQueries": 148490,
+        "quietAdded": 23714,
+        "quietSearched": 12161,
+        "criticalQuietAdded": 0
+      },
+      "equivalence": {
+        "nodesEqual": true,
+        "candidates": 34,
+        "maxDifference": 0
+      },
+      "profile": {
+        "batches": 136,
+        "interrupted": 0,
+        "batchWallMs": 1513.2795190000002,
+        "workerBusyWallMs": 4775.763357000002,
+        "slotIdleWallMs": 1277.354719,
+        "finishSpreadMs": 652.849939,
+        "laneTasks": [
+          544,
+          544,
+          544,
+          408
+        ],
+        "laneBusyWallMs": [
+          1292.0472749999997,
+          1387.578061,
+          1223.2816879999998,
+          872.8563329999998
+        ]
+      },
+      "slotIdleFraction": 0.2110242527837978,
+      "notes": "Worker busy WALL time includespreemption; notCPUutilization or additivefunctioncost. Instrumented timing cannot establish nativeNPS gains."
+    },
+    {
+      "name": "lazy-confirm/ending/54546/0",
+      "samples": 1,
+      "worldHashes": [
+        "dabf5517c703b9b4b4c2a4f7e190877244e40635f284b946963800a50930c003"
+      ],
+      "targetDepth": 6,
+      "depth": 6,
+      "proofEarlyStop": false,
+      "rootCount": 2,
+      "comparedCount": 2,
+      "nodes": 10929,
+      "threads": 1,
+      "features": {
+        "nnueEvaluations": 7619,
+        "nnueUpdates": 48376,
+        "fullActivityEvaluations": 7619,
+        "pressureCacheHits": 2889,
+        "pressureCacheMisses": 3201,
+        "lazyBounds": 1529,
+        "ttProbes": 2442,
+        "ttHits": 794,
+        "canonicalClears": 12,
+        "poolTasks": 0,
+        "windowAttempts": 6,
+        "windowFailures": 0,
+        "windowFullFallbacks": 0,
+        "lmrSearches": 506,
+        "lmrResearches": 19,
+        "nullSearches": 20,
+        "nullCutoffs": 9,
+        "nullVerifications": 9,
+        "quietQueries": 1994,
+        "quietAdded": 671,
+        "quietSearched": 580,
+        "criticalQuietAdded": 0
+      },
+      "equivalence": {
+        "nodesEqual": true,
+        "candidates": 2,
+        "maxDifference": 0
+      },
+      "profile": {
+        "batches": 0,
+        "interrupted": 0,
+        "batchWallMs": 0,
+        "workerBusyWallMs": 0,
+        "slotIdleWallMs": 0,
+        "finishSpreadMs": 0,
+        "laneTasks": [
+          0
+        ],
+        "laneBusyWallMs": [
+          0
+        ]
+      },
+      "slotIdleFraction": null,
+      "notes": "Worker busy WALL time includespreemption; notCPUutilization or additivefunctioncost. Instrumented timing cannot establish nativeNPS gains."
+    },
+    {
+      "name": "lazy-confirm/ending/54331/0",
+      "samples": 1,
+      "worldHashes": [
+        "2def662c57824c0e93b163f38a732ce84dfe3aa2311e9318e3407c231b05436c"
+      ],
+      "targetDepth": 3,
+      "depth": 2,
+      "proofEarlyStop": true,
+      "rootCount": 47,
+      "comparedCount": 47,
+      "nodes": 3029,
+      "threads": 1,
+      "features": {
+        "nnueEvaluations": 2133,
+        "nnueUpdates": 13398,
+        "fullActivityEvaluations": 2133,
+        "pressureCacheHits": 677,
+        "pressureCacheMisses": 1022,
+        "lazyBounds": 434,
+        "ttProbes": 49,
+        "ttHits": 0,
+        "canonicalClears": 94,
+        "poolTasks": 0,
+        "windowAttempts": 0,
+        "windowFailures": 0,
+        "windowFullFallbacks": 0,
+        "lmrSearches": 0,
+        "lmrResearches": 0,
+        "nullSearches": 0,
+        "nullCutoffs": 0,
+        "nullVerifications": 0,
+        "quietQueries": 312,
+        "quietAdded": 710,
+        "quietSearched": 667,
+        "criticalQuietAdded": 0
+      },
+      "equivalence": {
+        "nodesEqual": true,
+        "candidates": 47,
+        "maxDifference": 0
+      },
+      "profile": {
+        "batches": 0,
+        "interrupted": 0,
+        "batchWallMs": 0,
+        "workerBusyWallMs": 0,
+        "slotIdleWallMs": 0,
+        "finishSpreadMs": 0,
+        "laneTasks": [
+          0
+        ],
+        "laneBusyWallMs": [
+          0
+        ]
+      },
+      "slotIdleFraction": null,
+      "notes": "Worker busy WALL time includespreemption; notCPUutilization or additivefunctioncost. Instrumented timing cannot establish nativeNPS gains."
+    }
+  ]
+}

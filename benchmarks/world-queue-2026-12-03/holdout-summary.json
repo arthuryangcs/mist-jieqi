@@ -1,0 +1,157 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "position": "holdout/2026120307/8",
+      "shortProof": false,
+      "samples": 15,
+      "threads": 4,
+      "fixedDepths": [
+        3,
+        3,
+        3
+      ],
+      "nodes": 570604,
+      "staticMs": {
+        "median": 1050.170734,
+        "min": 1044.028939,
+        "max": 1236.365047
+      },
+      "queueMs": {
+        "median": 974.758203,
+        "min": 959.432718,
+        "max": 1046.082989
+      },
+      "medianWorkSpeedRatio": 1.077365372015238,
+      "timed": {
+        "static": {
+          "depth": [
+            4,
+            4,
+            4
+          ],
+          "completedDepth": [
+            3,
+            3,
+            3
+          ],
+          "fullRootDepth": [
+            3,
+            3,
+            3
+          ],
+          "selDepth": [
+            11,
+            11,
+            11
+          ],
+          "nps": 502508.5256883633,
+          "maxElapsedMs": 1939.3921210000008,
+          "fallbacks": 0
+        },
+        "queue": {
+          "depth": [
+            4,
+            4,
+            4
+          ],
+          "completedDepth": [
+            3,
+            3,
+            3
+          ],
+          "fullRootDepth": [
+            3,
+            3,
+            3
+          ],
+          "selDepth": [
+            11,
+            11,
+            11
+          ],
+          "nps": 539901.2824755101,
+          "maxElapsedMs": 1938.8173889999998,
+          "fallbacks": 0
+        }
+      }
+    },
+    {
+      "position": "holdout/2026120319/24",
+      "shortProof": false,
+      "samples": 15,
+      "threads": 4,
+      "fixedDepths": [
+        3,
+        3,
+        3
+      ],
+      "nodes": 291943,
+      "staticMs": {
+        "median": 604.949301,
+        "min": 601.66336,
+        "max": 607.825749
+      },
+      "queueMs": {
+        "median": 573.189467,
+        "min": 572.447853,
+        "max": 589.864905
+      },
+      "medianWorkSpeedRatio": 1.055408963054096,
+      "timed": {
+        "static": {
+          "depth": [
+            4,
+            4,
+            4
+          ],
+          "completedDepth": [
+            3,
+            3,
+            3
+          ],
+          "fullRootDepth": [
+            3,
+            3,
+            3
+          ],
+          "selDepth": [
+            12,
+            12,
+            12
+          ],
+          "nps": 452132.5903892685,
+          "maxElapsedMs": 1938.665821999999,
+          "fallbacks": 0
+        },
+        "queue": {
+          "depth": [
+            4,
+            4,
+            4
+          ],
+          "completedDepth": [
+            3,
+            3,
+            3
+          ],
+          "fullRootDepth": [
+            3,
+            3,
+            3
+          ],
+          "selDepth": [
+            12,
+            12,
+            12
+          ],
+          "nps": 505087.4606525323,
+          "maxElapsedMs": 1939.2502810000005,
+          "fallbacks": 0
+        }
+      }
+    }
+  ],
+  "notAChessStrengthTest": true,
+  "noPikaNativeNodeEquivalenceClaim": true
+}

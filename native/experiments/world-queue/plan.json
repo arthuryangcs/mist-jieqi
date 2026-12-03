@@ -1,0 +1,20 @@
+{
+  "experiment": "world-queue-2026-12-03",
+  "base": "58fe0f7dced55cfa48b47524a7c8178c6f904fcf",
+  "defaultProfile": "all-compatible-v2",
+  "hypothesis": "Static modulo lanes in the current15-world default leave avoidable batch tails. Measure first; a world-index queue may balance those exact independent world searches without splitting trees or sharing search bounds.",
+  "constraints": "Unchanged worlds, original evaluator and weights, root order/coverage, per-world canonical TT and history, nodes, rules, hidden-information boundary, cancel and memory safety. No production/service changes.",
+  "development": [
+    {"name":"lazy-confirm/opening/53601/0","depth":3,"samples":15},
+    {"name":"lazy-confirm/middle/53829/52","depth":4,"samples":15},
+    {"name":"lazy-confirm/ending/54546/0","depth":6,"samples":1},
+    {"name":"lazy-confirm/ending/54331/0","depth":3,"samples":1}
+  ],
+  "fixedWorkBudgetMs":60000,
+  "repeats":5,
+  "formalBudgetMs":2000,
+  "workersMaximum":4,
+  "TTMiB":64,
+  "adoption":"Nondefault; retain only meaningful verified benefit. New paired games conditional on a qualified candidate, otherwise publish validated diagnostic/negative result only.",
+  "resourceLimits":"Own registered locks/handles only; no system process inventory, CPU feature query or requests to8766. Background isolation and actual production usage cannot be guaranteed; report this limitation."
+}

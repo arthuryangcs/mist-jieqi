@@ -1,0 +1,315 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "position": "lazy-confirm/opening/53601/0",
+      "shortProof": false,
+      "samples": 15,
+      "threads": 4,
+      "fixedDepths": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "nodes": 552534,
+      "staticMs": {
+        "median": 1042.5249,
+        "min": 1037.035151,
+        "max": 1066.805815
+      },
+      "queueMs": {
+        "median": 916.779811,
+        "min": 912.577869,
+        "max": 985.11572
+      },
+      "medianWorkSpeedRatio": 1.1371595311014107,
+      "timed": {
+        "static": {
+          "depth": [
+            3,
+            4,
+            4
+          ],
+          "completedDepth": [
+            3,
+            3,
+            3
+          ],
+          "fullRootDepth": [
+            3,
+            3,
+            3
+          ],
+          "selDepth": [
+            12,
+            12,
+            12
+          ],
+          "nps": 495816.66991850757,
+          "maxElapsedMs": 1976.8555350000024,
+          "fallbacks": 0
+        },
+        "queue": {
+          "depth": [
+            4,
+            4,
+            4
+          ],
+          "completedDepth": [
+            3,
+            3,
+            3
+          ],
+          "fullRootDepth": [
+            3,
+            3,
+            3
+          ],
+          "selDepth": [
+            12,
+            12,
+            12
+          ],
+          "nps": 546159.7743035534,
+          "maxElapsedMs": 1940.0361440000052,
+          "fallbacks": 0
+        }
+      }
+    },
+    {
+      "position": "lazy-confirm/middle/53829/52",
+      "shortProof": false,
+      "samples": 15,
+      "threads": 4,
+      "fixedDepths": [
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "nodes": 747257,
+      "staticMs": {
+        "median": 1505.097174,
+        "min": 1500.817726,
+        "max": 1526.058805
+      },
+      "queueMs": {
+        "median": 1368.143192,
+        "min": 1364.030382,
+        "max": 1371.530596
+      },
+      "medianWorkSpeedRatio": 1.1001020820048784,
+      "timed": {
+        "static": {
+          "depth": [
+            4,
+            4,
+            4
+          ],
+          "completedDepth": [
+            4,
+            4,
+            4
+          ],
+          "fullRootDepth": [
+            4,
+            4,
+            4
+          ],
+          "selDepth": [
+            12,
+            12,
+            12
+          ],
+          "nps": 476615.04502726544,
+          "maxElapsedMs": 1939.6684929999974,
+          "fallbacks": 0
+        },
+        "queue": {
+          "depth": [
+            4,
+            4,
+            4
+          ],
+          "completedDepth": [
+            4,
+            4,
+            4
+          ],
+          "fullRootDepth": [
+            4,
+            4,
+            4
+          ],
+          "selDepth": [
+            12,
+            12,
+            12
+          ],
+          "nps": 526118.6354351758,
+          "maxElapsedMs": 1939.2584320000024,
+          "fallbacks": 0
+        }
+      }
+    },
+    {
+      "position": "lazy-confirm/ending/54546/0",
+      "shortProof": false,
+      "samples": 1,
+      "threads": 1,
+      "fixedDepths": [
+        9,
+        9,
+        9,
+        9,
+        9
+      ],
+      "nodes": 325008,
+      "staticMs": {
+        "median": 892.49099,
+        "min": 888.482286,
+        "max": 907.131921
+      },
+      "queueMs": {
+        "median": 898.672011,
+        "min": 889.575445,
+        "max": 918.345412
+      },
+      "medianWorkSpeedRatio": 0.993122050175879,
+      "timed": {
+        "static": {
+          "depth": [
+            9,
+            9,
+            9
+          ],
+          "completedDepth": [
+            9,
+            9,
+            9
+          ],
+          "fullRootDepth": [
+            9,
+            9,
+            9
+          ],
+          "selDepth": [
+            18,
+            18,
+            18
+          ],
+          "nps": 350461.312747902,
+          "maxElapsedMs": 1931.3880710000012,
+          "fallbacks": 0
+        },
+        "queue": {
+          "depth": [
+            9,
+            9,
+            9
+          ],
+          "completedDepth": [
+            9,
+            9,
+            9
+          ],
+          "fullRootDepth": [
+            9,
+            9,
+            9
+          ],
+          "selDepth": [
+            18,
+            18,
+            18
+          ],
+          "nps": 355557.7913668627,
+          "maxElapsedMs": 1932.0399590000015,
+          "fallbacks": 0
+        }
+      }
+    },
+    {
+      "position": "lazy-confirm/ending/54331/0",
+      "shortProof": true,
+      "samples": 1,
+      "threads": 1,
+      "fixedDepths": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "nodes": 3029,
+      "staticMs": {
+        "median": 19.400697,
+        "min": 18.845727,
+        "max": 20.455852
+      },
+      "queueMs": {
+        "median": 19.568681,
+        "min": 18.44682,
+        "max": 22.68494
+      },
+      "medianWorkSpeedRatio": 0.9914156707853738,
+      "timed": {
+        "static": {
+          "depth": [
+            2,
+            2,
+            2
+          ],
+          "completedDepth": [
+            1,
+            1,
+            1
+          ],
+          "fullRootDepth": [
+            1,
+            1,
+            1
+          ],
+          "selDepth": [
+            7,
+            7,
+            7
+          ],
+          "nps": 21885.174506753126,
+          "maxElapsedMs": 49.0316540000058,
+          "fallbacks": 0
+        },
+        "queue": {
+          "depth": [
+            2,
+            2,
+            2
+          ],
+          "completedDepth": [
+            1,
+            1,
+            1
+          ],
+          "fullRootDepth": [
+            1,
+            1,
+            1
+          ],
+          "selDepth": [
+            7,
+            7,
+            7
+          ],
+          "nps": 21568.42017719889,
+          "maxElapsedMs": 51.8497040000002,
+          "fallbacks": 0
+        }
+      }
+    }
+  ],
+  "notAChessStrengthTest": true,
+  "noPikaNativeNodeEquivalenceClaim": true
+}

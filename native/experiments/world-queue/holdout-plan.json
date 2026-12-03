@@ -1,0 +1,10 @@
+{
+  "purpose":"Independent reachable public observations, frozen after development and before holdout timing; all cases reported",
+  "cases":[{"refereeSeed":2026120307,"plies":8},{"refereeSeed":2026120319,"plies":24}],
+  "depth":3,
+  "samples":15,
+  "fixedRepeats":3,
+  "timedRepeats":3,
+  "budgetMs":2000,
+  "privacy":"Referee seed creates synthetic board/history only, never sent to engine; engine fixture seed from lawful visible observation. No hand-coded opening policy."
+}

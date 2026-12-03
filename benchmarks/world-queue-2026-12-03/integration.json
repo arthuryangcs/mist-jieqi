@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "profile": "world-queue-experimental",
+  "sourceSha256": "6e15b779859dd63ee73ead242b73b9337fb79297c7001f86f822c913f3ade3e0",
+  "binarySha256": "281ea4dfcad7c0ef485ade3506e0cfc560c3baade38fa5aaa35192ec039668fa",
+  "checks": [
+    "actual production HTTP/page/serviceOptions with isolated candidate executable",
+    "production NativeWorker + deadline after a legal human reveal; actual AI move applied",
+    "actual all-known one-world remains one worker; no fake four-thread claim",
+    "duplicate409, cancel, stale pre-cancel409",
+    "hidden truth400; foreign Origin403"
+  ],
+  "ownNativeChildrenReaped": true,
+  "workerMove": {
+    "move": {
+      "from": 33,
+      "to": 42
+    },
+    "depth": 4,
+    "selDepth": 12,
+    "samples": 15,
+    "threads": 4,
+    "completedDepth": 3,
+    "fullRootDepth": 3,
+    "comparedCount": 14,
+    "rootCount": 44,
+    "deadlineStop": false
+  },
+  "ending": {
+    "depth": 9,
+    "selDepth": 18,
+    "threads": 1,
+    "samples": 1
+  },
+  "ownedChildren": 3,
+  "scope": "Actual isolated production HTTP + production NativeWorker/deadline; no browser visual acceptance and no8766 requests"
+}

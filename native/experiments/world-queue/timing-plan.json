@@ -1,0 +1,13 @@
+{
+  "purpose":"Uninstrumented fixed-work five balanced repeats plus three paired2000ms repeats; no root/sample/evaluator/coverage change",
+  "positions":[
+    {"name":"lazy-confirm/opening/53601/0","depth":3,"samples":15},
+    {"name":"lazy-confirm/middle/53829/52","depth":4,"samples":15},
+    {"name":"lazy-confirm/ending/54546/0","depth":9,"samples":1},
+    {"name":"lazy-confirm/ending/54331/0","depth":3,"samples":1,"shortProof":true}
+  ],
+  "fixedRepeats":5,
+  "timedRepeats":3,
+  "budgetMs":2000,
+  "notes":"54546 diagnosticdepth6 visited only10929nodes; use depth9 for meaningful fixed-work duration, declared before any candidate timing. Early provenmate at54331 is separately marked, never treated as sustained2second throughput. Same actual15world list in both arms; historical8world results not pooled. Unregistered background isolation is unknown."
+}

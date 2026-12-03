@@ -9,6 +9,31 @@ concurrency:
   group: tests-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  world-queue-experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+      - name: Unchanged default and independent world-queue / serial reference
+        run: |
+          node native/experiments/default-all/build.mjs
+          node native/experiments/world-queue/build.mjs --dynamic
+          node native/experiments/world-queue/build.mjs --serial
+          node native/experiments/world-queue/check.mjs
+      - name: Address and undefined behavior checks (TSan separately run on Mac)
+        run: |
+          node native/experiments/world-queue/build.mjs --dynamic --sanitize
+          node native/experiments/world-queue/check.mjs --sanitize
+      - name: Actual isolated HTTP/NativeWorker and frozen independent replay
+        run: |
+          node native/experiments/world-queue/integration.mjs
+          node native/experiments/world-queue/matches.mjs replay
+          node native/experiments/world-queue/audit.mjs benchmarks/world-queue-2026-12-03/matches.json /tmp/world-queue-audit.json
   cycle-signals-diagnostic:
     runs-on: ubuntu-latest
     timeout-minutes: 15
