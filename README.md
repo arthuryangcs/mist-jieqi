@@ -1,5 +1,7 @@
 # 雾里见招 · Mist Jieqi
 
+[多机 CPU 分布式训练](cpu/CLUSTER.md) · 自对弈分片、双模型并行、组内梯度同步及断点恢复。
+
 [单机 CPU 完整训练](cpu/README.md) · AB-JChess 2.1 自对弈、1 亿条有效局面、19M 与 65M 四遍训练及 HNN 导出。可在无 GPU 的独立服务器上运行。
 
 独立的本地浏览器揭棋程序，默认使用 **C++17 搜索核心 + Node.js 本机服务 + HTML/CSS/JavaScript 界面**。支持人机对战、手动同步的对局辅助和机器自动对战；JavaScript Worker 可在界面中明确选择为回退。没有 npm 运行依赖、账号、外部 CDN 或联网分析。
