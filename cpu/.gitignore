@@ -1,0 +1,6 @@
+.runtime/
+runs/
+__pycache__/
+*.pt
+*.hnn
+*.bin
