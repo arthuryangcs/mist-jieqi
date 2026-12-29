@@ -17,7 +17,7 @@ if [[ ! -f release.zip ]]; then
   mv release.part release.zip
 fi
 python3 - <<'PY'
-import hashlib,zipfile,pathlib
+import hashlib,zipfile,pathlib,tempfile
 p=pathlib.Path("release.zip")
 if hashlib.sha256(p.read_bytes()).hexdigest()!="c74fb415cc990d39dd15ffa55bc36458e478099f17df9444fb3fc6b925885a94":
     raise SystemExit("Incorrect release.zip SHA256")
@@ -26,8 +26,14 @@ with zipfile.ZipFile(p) as z:
     b=z.read(name)
 if hashlib.sha256(b).hexdigest()!="7a650a6dbc0bc67a96af87b76d4c98046273d3bdd87401823fb5edadc0742ebc":
     raise SystemExit("Incorrect teacher SHA256")
-pathlib.Path("abjchess-20261215.nnue").write_bytes(b)
+weight = pathlib.Path("abjchess-20261215.nnue")
+if not weight.is_file() or weight.read_bytes() != b:
+    with tempfile.TemporaryDirectory(dir=".") as stage:
+        tmp = pathlib.Path(stage) / weight.name
+        tmp.write_bytes(b)
+        tmp.replace(weight)
 PY
+if [[ ${1:-} == --sources-only ]]; then exit 0; fi
 if [[ ! -x venv/bin/python ]]; then python3 -m venv venv; fi
 venv/bin/python -m pip install "numpy==1.26.4"
 if [[ $(uname) == Linux ]]; then

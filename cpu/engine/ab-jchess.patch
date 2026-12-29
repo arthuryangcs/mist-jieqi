@@ -1,0 +1,599 @@
+--- a/hnnue.cpp
++++ b/hnnue.cpp
+@@ -1,2 +1,5 @@
++// 2026-12-29 Mist experiment. Delay threat updates and specialize common HNN dimensions.
++#define MIST_EXACT 1
++#define JQ_THR_LAZY 1
+ #include "hnnue.h"
+ #include "jqnz.h"
+@@ -545,4 +548,14 @@
+             sinkx += uint32_t(na + nrm) + (na ? ta[0] : 0); na = nrm = 0;
+ #endif
++#ifdef MIST_EXACT
++            if (g_W==768 && g_thrWt==128 && d.nAdd==1 && d.nRem>=1 && d.nRem<=3) {
++#define MIST_FRAME(N) nnk::apply_thr(g_ftW.get(), g_psqt.get(),768,next.v[p],next.ps[p],prev.v[p],prev.ps[p],d.add[p],1,d.rem[p],N,g_thrW,128,ta,na,tr,nrm)
++                if (d.nRem==1) MIST_FRAME(1);
++                else if (d.nRem==2) MIST_FRAME(2);
++                else MIST_FRAME(3);
++#undef MIST_FRAME
++                continue;
++            }
++#endif
+             nnk::apply_thr(g_ftW.get(), g_psqt.get(), g_W, next.v[p], next.ps[p], prev.v[p], prev.ps[p], d.add[p], d.nAdd,
+                            d.rem[p], d.nRem, g_thrW, g_thrWt, ta, na, tr, nrm);
+--- a/search.cpp
++++ b/search.cpp
+@@ -1,2 +1,3 @@
++// 2026-12-29 Mist experiment. Added a neural move prior for quiet move ordering.
+ /*
+   ABJchess (AB JChess), a UCI Jieqi engine.
+@@ -25,4 +26,5 @@
+
+ #include "eval.h"
++#include "policy.h"
+ #include "nnue.h"
+ #include "tt.h"
+@@ -52,4 +54,48 @@
+
+ // ---- tunables ----------------------------------------------------------------------------
++int P_MistFull = 0;
++int P_MistTrade = 1800;
++int P_MistPrime = 0;
++int P_MistTaper = 0;
++int P_Belief = 0;
++int P_BeliefDepth = 0;
++int P_TtFront = 1;
++int P_LatePack = 1;
++int P_QsBound = 2;
++int P_TtHist = 6;
++int P_VerifyMargin = 0;
++int P_DeepMargin = 0;
++int P_PvCut = 0;
++int P_BiasLMR = 0;
++int P_LatePenalty = 0;
++int P_RevealBonus = 25;
++int P_StageCal = 0;
++int P_TempoBias = 0;
++int P_TempOpen = 0;
++int P_TempEnd = 0;
++int P_PhaseMask = 15;
++int P_PartialSlack = 65;
++int P_RaiseRed = 0;
++int P_RaiseWindow = 60;
++int P_ReverseSoft = 0;
++int P_NullSoft = 0;
++int P_QsSoft = 0;
++int P_HistGrow = 8;
++int P_RootVerify = 2;
++int P_EarlyQ = 0;
++int P_MistLimit = 100;
++int P_MistCaps = 0;
++int P_MistIir = 0;
++int P_MistLive = 2;
++int P_MistSeen = 0;
++int P_MistWeight = 700;
++int P_MistDepth = 2;
++int P_MistLmr = 50;
++int P_MistCut = 0;
++int P_MistRoot = 0;
++int P_MistKiller = 0;
++int P_MistGap = 3;
++int P_MistPv = 1;
++int P_MistCheck = 0;
+ int P_ChanceK = 430;     // logistic scale used to average chance outcomes in expected-score space
+ int P_RfpMargin = 94;
+@@ -145,5 +191,5 @@
+ int P_ChanceFut = 1;          // ChanceMix with quiescence probes at a null-window node: 1 = fail low from static values when the
+                               // full-depth identity's child would be cut by reverse futility anyway (saves the probes)
+-int P_ChanceFutPre = 20;      // ChanceFut is tried only when the node's static value + ChanceFutPre * depth <= alpha
++int P_ChanceFutPre = 0;      // ChanceFut is tried only when the node's static value + ChanceFutPre * depth <= alpha
+ int P_ChanceNW = 1;           // CV / mix at a null-window node: 1 = full-depth identity searched with a null window at the decision threshold
+ int P_ChanceMixTT = 1;        // ChanceMix probes: 1 = an exact TT entry of sufficient depth replaces the probe search
+@@ -629,4 +675,18 @@
+     }
+     Value corrected(Value raw) const {
++        if (P_StageCal || P_TempoBias || P_TempOpen || P_TempEnd) {
++            const int dark = pos.darkCount[0] + pos.darkCount[1];
++            const int n = pos.pcount[0] + pos.pcount[1];
++            const int b = std::clamp((n - 1) / 4, 0, 7) + (dark ? 8 : 0);
++            // Derived from two training-only calibration samples at 32k and 48k nodes.
++            constexpr int scale[16] = {-162, 70, 104, 127, 136, 97, 84, 84, 84, 70, 122, 118, 105, 90, 15, 61};
++            constexpr int offset[16] = {0, -6, -10, -17, -4, -5, -5, -5, -5, -4, -8, -6, 6, 6, -5, -9};
++            const int adjust = (scale[b] * raw / 1000 + offset[b]) * P_StageCal / 100;
++            raw = std::clamp(raw + adjust + P_TempoBias +
++                                 (dark > 16   ? P_TempOpen
++                                  : dark == 0 ? P_TempEnd
++                                              : 0),
++                             -VALUE_KNOWN_WIN + 1, VALUE_KNOWN_WIN - 1);
++        }
+         if (!P_CorrHist || raw == VALUE_NONE) return raw;
+         const int e = corrHist[pos.stm][structure_index()];
+@@ -717,4 +777,20 @@
+             cnt[j] = p.urn[us][sl];
+         }
++    int chanceTotal = p.urnTotal[us];
++    if (P_Belief && !(ply & 1) && ply <= P_BeliefDepth && n > 1) {
++        const int m = p.darkCount[us];
++        if (m >= 1 && m <= 6 && chanceTotal > m) {
++            // Slot order is rook, horse, elephant, advisor, cannon, soldier.
++            static constexpr int profile[6][6] = {{117, 479, 854, 776, 372, 1000}, {474, 785, 973, 927, 735, 1000},
++                                                  {677, 890, 972, 944, 856, 1000}, {846, 939, 993, 976, 923, 1000},
++                                                  {926, 953, 996, 985, 964, 1000}, {937, 962, 985, 980, 962, 1000}};
++            chanceTotal = 0;
++            for (int i = 0; i < n; ++i) {
++                const int multiplier = 1000 + (profile[m - 1][slots[i]] - 1000) * P_Belief / 100;
++                cnt[i] *= multiplier;
++                chanceTotal += cnt[i];
++            }
++        }
++    }
+     // Bounded chance expansion: deep in quiescence or beyond MaxChanceLayers+1 chance layers on this
+     // line, play one representative reveal (the identity whose value is closest to the urn mean).
+@@ -769,5 +845,5 @@
+                 // ChanceMixLow: low-probability identities (never the full-depth ones) get shallower probes.
+                 const int pdi = mixCall && P_ChanceMixLow && i != cvI && i >= top &&
+-                                        cnt[i] * 100 < P_ChanceMixLow * p.urnTotal[us]
++                                        cnt[i] * 100 < P_ChanceMixLow * chanceTotal
+                                     ? std::max(0, pd - P_ChanceMixLowR)
+                                     : pd;
+@@ -778,5 +854,5 @@
+ #ifdef JQ_STATS
+                 if (mixCall && !staticProbe) {
+-                    auto& h = g_st.mixPct[i == cvI || i < top][std::clamp(cnt[i] * 100 / p.urnTotal[us], 0, 100)];
++                    auto& h = g_st.mixPct[i == cvI || i < top][std::clamp(cnt[i] * 100 / chanceTotal, 0, 100)];
+                     ++h[0];
+                     h[1] += nodes.load(std::memory_order_relaxed) - pn0;
+@@ -788,5 +864,5 @@
+         if (repByProbe) {
+             double mean0 = 0.0, best = 1e9;
+-            for (int i = 0; i < n; ++i) mean0 = jqm::fma(double(cnt[i]) / p.urnTotal[us], e0[i], mean0);
++            for (int i = 0; i < n; ++i) mean0 = jqm::fma(double(cnt[i]) / chanceTotal, e0[i], mean0);
+             for (int i = 0; i < n; ++i)
+                 if (std::abs(e0[i] - mean0) < best) { best = std::abs(e0[i] - mean0); cvI = i; }
+@@ -797,8 +873,8 @@
+         for (int j = top > 1 ? std::min(top, n) - 1 : -1; j >= 0; --j) {
+             if (j == cvI) continue;
+-            const double pj = double(cnt[j]) / p.urnTotal[us];
++            const double pj = double(cnt[j]) / chanceTotal;
+             double offj = 0.0;
+             for (int i = 0; i < n; ++i)
+-                if (i != j) offj = jqm::fma(double(cnt[i]) / p.urnTotal[us], e0[i], offj);
++                if (i != j) offj = jqm::fma(double(cnt[i]) / chanceTotal, e0[i], offj);
+             const double aj = (v2e(alpha) - offj) / pj, bj = (v2e(beta) - offj) / pj;
+             if (aj >= eMax || bj <= eMin) continue;  // this identity alone cannot move the node across the window
+@@ -811,6 +887,6 @@
+             deepMass += pj;
+         }
+-        for (int i = 0; i < n; ++i) dl = jqm::fma(double(cnt[i]) / p.urnTotal[us], e0[i] - e0[cvI], dl);
+-        const double pr = double(cnt[cvI]) / p.urnTotal[us];
++        for (int i = 0; i < n; ++i) dl = jqm::fma(double(cnt[i]) / chanceTotal, e0[i] - e0[cvI], dl);
++        const double pr = double(cnt[cvI]) / chanceTotal;
+         const double c = rhoPct >= 100 ? 1.0 : pr + (1.0 - pr - deepMass) * rhoPct / 100.0;
+         const double off = jqm::fma(1.0 - c, e0[cvI], dl);  // E = c e(v_deep) + off
+@@ -915,5 +991,5 @@
+                 // static value. If the static values of the other identities already leave the full-depth identity
+                 // more than the reverse-futility margin short, its search would be cut at once and the node fails low.
+-                const double pr = double(cnt[0]) / p.urnTotal[us];
++                const double pr = double(cnt[0]) / chanceTotal;
+                 double offS = 0.0;
+                 Value sRep = VALUE_NONE;
+@@ -933,5 +1009,5 @@
+                     const Value sv = ok ? Value(-corrected(eval_at(ply + 1))) : VALUE_ZERO;
+                     p.undo_move(pm, st);
+-                    if (i == 0) sRep = sv; else offS = jqm::fma(double(cnt[i]) / p.urnTotal[us], v2e(sv), offS);
++                    if (i == 0) sRep = sv; else offS = jqm::fma(double(cnt[i]) / chanceTotal, v2e(sv), offS);
+                     // The remaining identities at their best cannot rescue the node either: stop early.
+                     if (ok && i == 0 && sRep >= VALUE_KNOWN_WIN) ok = false;
+@@ -954,5 +1030,5 @@
+             oCnt[k] = cnt[i];
+             int di = i == repI ? d : dRed;
+-            if (i != repI && P_ChanceRedLow && cnt[i] * 100 < P_ChanceRedLow * p.urnTotal[us]) di = std::max(0, di - 1);
++            if (i != repI && P_ChanceRedLow && cnt[i] * 100 < P_ChanceRedLow * chanceTotal) di = std::max(0, di - 1);
+             oDepth[k++] = di;
+         }
+@@ -964,5 +1040,5 @@
+     LayerGuard guard(*counter);
+
+-    const double total = p.urnTotal[us];
++    const double total = chanceTotal;
+     const double a = v2e(alpha), b = v2e(beta);
+     if (P_ChanceMode == 0) {
+@@ -1065,7 +1141,14 @@
+         const Value nodeEval = useNN ? nnue::apply_damping(rawStand, p.noCapture) : rawStand;
+         standPat = corrected(nodeEval);
++        if (P_QsBound && ttHit && ttd.value != VALUE_NONE) {
++            const Value cached = value_from_tt(ttd.value, ply);
++            const int bound = ttd.genBound & 3;
++            if (std::abs(cached) < VALUE_KNOWN_WIN && (bound & (cached > standPat ? BOUND_LOWER : BOUND_UPPER))) {
++                standPat = P_QsBound == 1 ? cached : (cached + standPat) / 2;
++            }
++        }
+         if (standPat >= beta) {
+             if (P_QsTT && !ttHit) TT.store(tte, tkey(), value_to_tt(standPat, ply), BOUND_LOWER, 0, MOVE_NONE, rawStand);
+-            return standPat;
++            return standPat-(standPat-beta)*P_QsSoft/100;
+         }
+         if (standPat > alpha) alpha = standPat;
+@@ -1105,4 +1188,6 @@
+             if (!p.is_dark_move(m)) TT.prefetch(p.key_after(m) ^ ttSalt);  // ahead of the exchange evaluation
+             const int vv = piece_value(to_sq(m));
++            if (P_EarlyQ && qply >= P_EarlyQ && legalCount > 2 && !p.is_dark_move(m) && standPat + vv + 60 <= alpha)
++                continue;
+             if (standPat + vv + P_DeltaMargin <= alpha) continue;
+             const int av = piece_value(from_sq(m));
+@@ -1162,7 +1247,11 @@
+     if (root && bestMove != MOVE_NONE) ttMove = bestMove;
+     const Move excl = excluded[ply];
++    if (P_MistIir && ttMove==MOVE_NONE && !inCheck && !root && !excl && depth>=P_MistIir && depth>2) --depth;
+     if (!pvNode && !excl && ttHit && ttd.depth >= depth && ttValue != VALUE_NONE &&
+         (ttBound == BOUND_EXACT || (ttBound == BOUND_LOWER && ttValue >= beta) ||
+          (ttBound == BOUND_UPPER && ttValue <= alpha))) {
++        if (P_TtHist && ttValue >= beta && ttMove && p.board[to_sq(ttMove)] == NO_PIECE && p.board[from_sq(ttMove)] &&
++            color_of(p.board[from_sq(ttMove)]) == us)
++            update_quiet(us, ttMove, pidx16(p.board[from_sq(ttMove)]), ply, std::min(1024, P_TtHist * depth * depth));
+         STAT(ttcut);
+         return ttValue;
+@@ -1191,5 +1280,5 @@
+         if (depth <= P_RfpDepth && eval - P_RfpMargin * (depth - (improving ? 1 : 0)) >= beta && eval < VALUE_KNOWN_WIN) {
+             STAT(rfp);
+-            return eval;
++            return eval-(eval-beta)*P_ReverseSoft/100;
+         }
+         if (!excl && depth >= 2 && eval >= beta && ply > 0 && curMove[ply - 1] != MOVE_NULL && p.has_major(us) &&
+@@ -1209,5 +1298,5 @@
+             p.undo_null(st);
+             if (G.stop) return VALUE_ZERO;
+-            if (v >= beta) { STAT(nullCut); return v >= VALUE_KNOWN_WIN ? beta : v; }
++            if (v >= beta) { STAT(nullCut); return v >= VALUE_KNOWN_WIN ? beta : v-(v-beta)*P_NullSoft/100; }
+         }
+     }
+@@ -1277,26 +1366,84 @@
+     Move moves[MAX_MOVES];
+     int scores[MAX_MOVES];
+-    const int n = p.gen_moves(moves);
++    int n = p.gen_moves(moves);
++    const int hidden = p.darkCount[0] + p.darkCount[1];
++    const int phaseBit = hidden > 20 ? 8 : hidden > 6 ? 4 : hidden > 0 ? 2 : 1;
++    const bool usePrior = (P_PhaseMask & phaseBit) && P_MistWeight && (pvNode || depth > P_MistLive) &&
++                          (!inCheck || P_MistCheck) && (depth >= P_MistDepth || (pvNode && P_MistPv));
++    int prior[MAX_MOVES];
++    int topPrior = -10000000;
+     const Move prev = ply > 0 ? curMove[ply - 1] : MOVE_NONE;
+     const Move counter = prev && prev != MOVE_NULL ? counters[p.board[to_sq(prev)]][to_sq(prev)] : MOVE_NONE;
+-    for (int i = 0; i < n; ++i) {
+-        const Move m = moves[i];
+-        const int to = to_sq(m);
+-        if (m == ttMove) scores[i] = 1 << 30;
+-        else if (p.board[to]) {
+-            const int vv = piece_value(to), av = piece_value(from_sq(m));
+-            const bool bad = P_SeeOrder ? !see_ge(m, -P_BadCapMargin) : (av > vv + P_BadCapMargin && p.attacked(~us, to));
+-            scores[i] = (bad ? -(1 << 20) : (1 << 28)) + vv * 16 - av / 16 +
+-                        (P_CapHist ? capHist[pidx16(p.board[from_sq(m)])][to][type_of(p.board[to])] / 8 : 0);
+-        } else if (m == killers[ply][0]) scores[i] = 1 << 27;
+-        else if (m == killers[ply][1]) scores[i] = (1 << 27) - 1;
+-        else if (m == counter) scores[i] = 1 << 26;
+-        else {
+-            scores[i] = quiet_stat(us, m, pidx16(p.board[from_sq(m)]), ply);
+-            if (P_ThreatRevOrder && p.is_dark_move(m) && trv_hit(m)) scores[i] += P_ThreatRevOrder;
+-            if (P_SeeQuietOrder && !see_ge(m, -P_SeeQuietOrder)) scores[i] -= 1 << 18;
+-        }
+-    }
+-
++    auto scoreMoves = [&](int first) {
++        for (int i = first; i < n; ++i) {
++            const Move m = moves[i];
++            const int to = to_sq(m);
++            if (m == ttMove)
++                scores[i] = 1 << 30;
++            else if (p.board[to]) {
++                const int vv = piece_value(to), av = piece_value(from_sq(m));
++                const bool bad =
++                    P_SeeOrder ? !see_ge(m, -P_BadCapMargin) : (av > vv + P_BadCapMargin && p.attacked(~us, to));
++                scores[i] = (bad ? -(1 << 20) : (1 << 28)) + vv * 16 - av / 16 +
++                            (P_CapHist ? capHist[pidx16(p.board[from_sq(m)])][to][type_of(p.board[to])] / 8 : 0);
++            } else if (m == killers[ply][0])
++                scores[i] = 1 << 27;
++            else if (m == killers[ply][1])
++                scores[i] = (1 << 27) - 1;
++            else if (m == counter)
++                scores[i] = 1 << 26;
++            else {
++                scores[i] = quiet_stat(us, m, pidx16(p.board[from_sq(m)]), ply);
++                if (P_ThreatRevOrder && p.is_dark_move(m) && trv_hit(m)) scores[i] += P_ThreatRevOrder;
++                if (P_SeeQuietOrder && !see_ge(m, -P_SeeQuietOrder)) scores[i] -= 1 << 18;
++            }
++        }
++    };
++    bool ttFirst = false;
++    if (P_TtFront && ttMove != MOVE_NONE && !P_MistRoot && !P_SmpDefer) {
++        auto hit = std::find(moves, moves + n, ttMove);
++        if (hit != moves + n) {
++            std::swap(moves[0], *hit);
++            scores[0] = 1 << 30;
++            ttFirst = true;
++        }
++    }
++    if (!ttFirst) scoreMoves(0);
++    bool applyPrior = usePrior;
++    auto orderQuiet = [&](int first) {
++        policy::State state;
++        state.init(p);
++        for (int i = 0; i < n; ++i) {
++            if (P_MistFull || !p.board[to_sq(moves[i])]) {
++                prior[i] = state.score(p, moves[i]);
++                topPrior = std::max(topPrior, prior[i]);
++            } else
++                prior[i] = 0;
++        }
++        for (int i = first; i < n; ++i) {
++            const Move m = moves[i];
++            const int to = to_sq(m);
++            if (m == ttMove || (p.board[to] && !P_MistFull)) continue;
++            const int delta = std::clamp(prior[i] - topPrior, -12 * 16384, 0);
++            const int term = int(int64_t(P_MistWeight) * delta / 16384);
++            if (p.board[to]) {
++                const bool sound = scores[i] > 0;
++                const int bonus = capHist[pidx16(p.board[from_sq(m)])][to][type_of(p.board[to])] / 4;
++                if (P_MistFull == 2 || P_MistFull == 5) {
++                    scores[i] = bonus + (sound ? P_MistTrade : -2 * P_MistTrade);
++                } else if (P_MistFull == 3 && sound && delta < -2 * 16384) {
++                    scores[i] = bonus + P_MistTrade;
++                } else if (P_MistFull == 4 && sound) {
++                    scores[i] = (1 << 28) + bonus;
++                }
++            } else if (P_MistKiller && scores[i] >= (1 << 26)) {
++                scores[i] = quiet_stat(us, m, pidx16(p.board[from_sq(m)]), ply) + P_MistKiller;
++            }
++            scores[i] += term;
++            if (P_MistFull == 5 && delta == 0) scores[i] = 1 << 29;
++            if (P_MistPrime && delta == 0 && depth <= P_MistPrime && scores[i] >= -P_MistTrade) scores[i] = 1 << 29;
++        }
++        applyPrior = false;
++    };
+     Value bestValue = -VALUE_INFINITE;
+     Move best = MOVE_NONE;
+@@ -1307,10 +1454,45 @@
+     Position::LegalCtx lc;
+     p.legal_ctx(lc);
++    bool packed = false;
++    const int lmp = P_LmpBase + depth * depth * (usePrior ? P_MistLimit : 100) / 100;
++    const int quietLimit = P_Improving && !improving ? lmp / 2 + 1 : lmp;
+     for (int i = 0; i < n; ++i) {
++        if (ttFirst && i == 1) scoreMoves(1);
++        if (P_LatePack && !packed && !root && depth <= P_PruneDepth && !inCheck && bestValue > VALUE_MATED_IN_MAX_PLY &&
++            nq >= quietLimit && !P_SmpDefer) {
++            // Once the quiet limit has been reached, only captures and face-up
++            // checks can survive the original pruning rule.
++            int end = i;
++            for (int j = i; j < n; ++j) {
++                const Move candidate = moves[j];
++                if (p.board[to_sq(candidate)] || (!p.is_dark_move(candidate) && p.gives_check(candidate))) {
++                    moves[end] = candidate;
++                    scores[end] = scores[j];
++                    if (usePrior && !applyPrior) prior[end] = prior[j];
++                    ++end;
++                }
++            }
++            n = end;
++            packed = true;
++            if (i >= n) break;
++        }
+         int bi = i;
+-        for (int j = i + 1; j < n; ++j)
+-            if (scores[j] > scores[bi]) bi = j;
++        if (!ttFirst || i > 0) {
++            int leader = scores[i];
++            for (int j = i + 1; j < n; ++j)
++                if (scores[j] > leader) {
++                    leader = scores[j];
++                    bi = j;
++                }
++        }
++        if (applyPrior && (scores[bi] < (P_MistFull ? (1 << 30) : (1 << 28)) || (root && P_MistRoot))) {
++            orderQuiet(i);
++            bi = i;
++            for (int j = i + 1; j < n; ++j)
++                if (scores[j] > scores[bi]) bi = j;
++        }
+         std::swap(moves[i], moves[bi]);
+         std::swap(scores[i], scores[bi]);
++        if (usePrior && !applyPrior) std::swap(prior[i],prior[bi]);
+         const Move m = moves[i];
+         if (m == excl || !p.legal(m, lc)) continue;
+@@ -1335,11 +1517,13 @@
+ #endif
+         const bool quiet = !capture;
++        const int policyGap = usePrior && !applyPrior && (quiet || P_MistFull) ? std::clamp(topPrior-prior[i],0,12*16384) : 0;
+         const int hist = quiet ? quiet_stat(us, m, pidx16(p.board[from_sq(m)]), ply) : 0;
+
+         if (!root && bestValue > VALUE_MATED_IN_MAX_PLY && !inCheck && quiet && !givesCheck && depth <= P_PruneDepth) {
+-            const int lmp = P_LmpBase + depth * depth;
+-            if (nq >= (P_Improving && !improving ? lmp / 2 + 1 : lmp)) { STAT(lmp); continue; }
++            if (nq>=quietLimit) { STAT(lmp); continue; }
+             if (eval + P_FutBase + P_FutMul * depth <= alpha && hist < 4000) { STAT(fut); continue; }
+             if (P_HistPrune && depth <= 3 && hist < -P_HistPrune * depth) continue;
++            if (P_MistCut && depth <= P_MistCut && !pvNode && hist < 3000 && nq > 0 && policyGap > P_MistGap * 16384)
++                continue;
+         }
+         if (!root && bestValue > VALUE_MATED_IN_MAX_PLY && !inCheck && !givesCheck && depth <= P_SeePruneDepth &&
+@@ -1355,4 +1539,14 @@
+ #endif
+         Value pen = root && dark && (!P_RootDarkHid || p.darkCount[us] <= P_RootDarkHid) ? Value(P_RootDarkPen) : Value(0);
++        if (root && P_MistRoot && quiet) pen += P_MistRoot * policyGap / 16384;
++        if (root && dark) {
++            const int n = p.darkCount[us];
++            if (n > 6)
++                pen -= P_RevealBonus;
++            else if (P_LatePenalty && n > 0 && p.urnTotal[us] > n) {
++                static constexpr int late[6] = {165, 95, 55, 25, 12, 7};
++                pen += late[n - 1] * P_LatePenalty / 100;
++            }
++        }
+         if (trvRootOn && dark && trv_hit(m))  // root reveal bonus for a threatened face-down piece: shift opposite to RootDarkPen
+             pen -= P_ThreatRevScale ? Value(std::min(300, trvLoss[trv_get(from_sq(m))] * P_ThreatRevScale / 100)) : Value(P_ThreatRevRoot);
+@@ -1377,13 +1571,40 @@
+                 if (m == killers[ply][0] || m == killers[ply][1] || m == counter) r -= 1;
+                 r -= hist / P_HistDiv;
++                if (P_BiasLMR && usePrior && !applyPrior && !root && policyGap > 3 * 16384 && hist < 0) r += P_BiasLMR;
++                if (P_MistSeen && usePrior && !applyPrior && policyGap == 0 && !root && hist >= 0 &&
++                    legalCount <= P_MistSeen)
++                    --r;
++                if (usePrior && P_MistLmr && !root) {
++                    if (policyGap == 0)
++                        --r;
++                    else if (policyGap > 16384)
++                        r += P_MistLmr * (policyGap - 16384) / (100 * 16384);
++                }
+                 if (dark && P_ThreatRevLmr != 100 && trv_hit(m)) r = r * P_ThreatRevLmr / 100;  // replaces DarkLmr for threatened reveals
+                 else if (dark && P_DarkLmr != 100) r = r * P_DarkLmr / 100;
++                if (root && P_RootVerify && legalCount<=2+2*P_RootVerify) r=0;
+                 r = std::clamp(r, 0, newDepth - 1);
+             } else if (P_CapLmr && depth >= 3 && capture && !pvNode && !inCheck && !givesCheck && !see_ge(m, 0)) {
+                 r = std::clamp(P_CapLmr + (cutNode ? 1 : 0), 0, newDepth - 1);
+             }
++            if (P_MistTaper && capture && !pvNode && !inCheck && usePrior && !givesCheck && depth >= 3 &&
++                legalCount > 2 && policyGap > 2 * 16384)
++                r = std::min(newDepth - 1, (policyGap - 2 * 16384) * P_MistTaper / (100 * 16384));
++            if (P_MistCaps && capture && !pvNode && !inCheck && depth >= 3 && !givesCheck && legalCount >= 4 &&
++                scores[i] < 0)
++                r = std::min(newDepth - 1, P_MistCaps);
+             if (r > 0) STAT(lmr);
+             v = child(m, alpha, alpha + 1, newDepth - r, ply, false, true, -1);
+-            if (v > alpha && r > 0 && !G.stop) { STAT(lmrRe); v = child(m, alpha, alpha + 1, newDepth, ply, false, !cutNode, -1); }
++            if (v > alpha && r > 0 && !G.stop) {
++                STAT(lmrRe);
++                int verify = newDepth;
++                if (!root && depth >= 4 && std::abs(v) < VALUE_KNOWN_WIN) {
++                    if (P_VerifyMargin && v < alpha + P_VerifyMargin)
++                        --verify;
++                    else if (P_DeepMargin && v > alpha + P_DeepMargin && ply < rootDepth * 2)
++                        ++verify;
++                }
++                if (verify > newDepth - r) v = child(m, alpha, alpha + 1, verify, ply, false, !cutNode, -1);
++            }
+             if (pvNode && v > alpha && v < beta && !G.stop) { STAT(pvsRe); v = child(m, alpha, beta, newDepth, ply, true, false, -1); }
+         }
+@@ -1423,4 +1644,6 @@
+                 }
+                 alpha = v;
++                if (P_PvCut && !root && pvNode && depth >= 4 && depth <= 10 && legalCount > 1)
++                    depth = std::max(2, depth - P_PvCut);
+             }
+         }
+@@ -1432,5 +1655,5 @@
+
+     if (best != MOVE_NONE && bestValue >= beta) {
+-        const int bonus = std::min(depth * depth * 8, 1600);
++        const int bonus = std::min(depth * depth * P_HistGrow, 1600);
+         if (p.board[to_sq(best)] == NO_PIECE) {
+             update_quiet(us, best, pidx16(p.board[from_sq(best)]), ply, bonus);
+@@ -1511,14 +1734,18 @@
+         iterBest = MOVE_NONE;
+         iterScore = -VALUE_INFINITE;
++        int failHigh=0;
+         while (true) {
+-            v = search(alpha, beta, d, 0, true, false);
++            const int reduction = std::min(P_RaiseRed, failHigh);
++            v = search(alpha, beta, std::max(1, d - reduction), 0, true, false);
+             if (G.stop) break;
+             // A result at an infinite bound cannot be improved by widening: take it as the value.
+             if ((v <= alpha && alpha <= -VALUE_INFINITE) || (v >= beta && beta >= VALUE_INFINITE)) break;
+             if (v <= alpha) {
++                failHigh=0;
+                 beta = (alpha + beta) / 2;
+                 alpha = std::max(v - delta, -VALUE_INFINITE);
+             } else if (v >= beta) {
+-                beta = std::min(v + delta, VALUE_INFINITE);
++                if (d >= 5 && std::abs(v) < VALUE_KNOWN_WIN) ++failHigh;
++                beta = std::min(v + delta + P_RaiseWindow, VALUE_INFINITE);
+                 if (pvLen[0] > 0) { bestMove = pv[0][0]; bestPv.assign(pv[0], pv[0] + pvLen[0]); }
+             } else
+@@ -1528,5 +1755,5 @@
+         }
+         if (G.stop) {
+-            if (iterBest != MOVE_NONE && iterScore >= bestScore && pvLen[0] > 0 && pv[0][0] == iterBest) {
++            if (iterBest != MOVE_NONE && (iterScore >= bestScore || (P_PartialSlack && std::abs(iterScore)<VALUE_KNOWN_WIN && std::abs(bestScore)<VALUE_KNOWN_WIN && iterScore+P_PartialSlack>=bestScore)) && pvLen[0] > 0 && pv[0][0] == iterBest) {
+                 bestMove = iterBest;
+                 bestPv.assign(pv[0], pv[0] + pvLen[0]);
+@@ -1619,4 +1846,51 @@
+ std::vector<Param>& params() {
+     static std::vector<Param> p = {
++        {"TtFront",&P_TtFront,0,1},
++        {"LatePack",&P_LatePack,0,1},
++        {"QsBound",&P_QsBound,0,2},
++        {"TtHist",&P_TtHist,0,32},
++        {"VerifyMargin",&P_VerifyMargin,0,200},
++        {"DeepMargin",&P_DeepMargin,0,400},
++        {"PvCut",&P_PvCut,0,3},
++        {"BiasLMR",&P_BiasLMR,0,2},
++
++        {"Belief",&P_Belief,0,100},
++        {"BeliefDepth",&P_BeliefDepth,0,32},
++        {"LatePenalty",&P_LatePenalty,0,200},
++        {"RevealBonus",&P_RevealBonus,0,60},
++        {"StageCal",&P_StageCal,-150,150},
++        {"TempoBias",&P_TempoBias,-75,75},
++        {"TempOpen",&P_TempOpen,-75,75},
++        {"TempEnd",&P_TempEnd,-75,75},
++        {"PhaseMask",&P_PhaseMask,0,15},
++        {"PartialSlack",&P_PartialSlack,0,20000},
++        {"RaiseRed",&P_RaiseRed,0,2},
++        {"RaiseWindow",&P_RaiseWindow,0,100},
++        {"ReverseSoft",&P_ReverseSoft,0,100},
++        {"NullSoft",&P_NullSoft,0,100},
++        {"QsSoft",&P_QsSoft,0,100},
++        {"HistGrow",&P_HistGrow,1,64},
++        {"RootVerify",&P_RootVerify,0,2},
++        {"EarlyQ",&P_EarlyQ,0,5},
++
++        {"MistFull",&P_MistFull,0,5},
++        {"MistTrade",&P_MistTrade,0,20000},
++        {"MistPrime",&P_MistPrime,0,32},
++        {"MistTaper",&P_MistTaper,0,400},
++        {"MistLimit",&P_MistLimit,20,180},
++        {"MistCaps",&P_MistCaps,0,3},
++        {"MistIir",&P_MistIir,0,10},
++        {"MistLive",&P_MistLive,0,5},
++        {"MistSeen",&P_MistSeen,0,100},
++        {"MistWeight", &P_MistWeight, 0, 12000},
++        {"MistDepth", &P_MistDepth, 1, 30},
++        {"MistLmr", &P_MistLmr, 0, 200},
++        {"MistCut", &P_MistCut, 0, 8},
++        {"MistRoot", &P_MistRoot, 0, 100},
++        {"MistKiller", &P_MistKiller, 0, 30000},
++        {"MistGap", &P_MistGap, 1, 10},
++        {"MistPv", &P_MistPv, 0, 1},
++        {"MistCheck", &P_MistCheck, 0, 1},
++
+         {"ChanceK", &P_ChanceK, 100, 1000},  {"RfpMargin", &P_RfpMargin, 30, 300},
+         {"RfpDepth", &P_RfpDepth, 1, 12},    {"NullBase", &P_NullBase, 1, 6},
+--- a/uci.cpp
++++ b/uci.cpp
+@@ -1,2 +1,3 @@
++// 2026-12-29 Mist experiment. Added a neural move prior for quiet move ordering.
+ /*
+   ABJchess (AB JChess), a UCI Jieqi engine.
+@@ -23,4 +24,5 @@
+ #include "nnue.h"
+ #include "search.h"
++#include "policy.h"
+
+ #include <algorithm>
+@@ -239,5 +241,5 @@
+
+     void cmd_uci() {
+-        out("id name AB JChess 2.1");
++        out("id name Mist Jieqi (AB JChess 2.1)");
+         out("id author Huorongrong,Laoxu(Kouza)");
+         out("option name Hash type spin default 64 min 1 max 16384");
+@@ -481,4 +483,10 @@
+
+ int uci_loop(int argc, char** argv) {
++    const auto priorPath=resolve_net("mist-policy.bin");
++    if (priorPath.empty()) {
++        std::cerr << "Missing mist-policy.bin beside the engine" << std::endl;
++        return 2;
++    }
++    policy::load(priorPath.c_str());
+     Engine engine;
+     std::string line;

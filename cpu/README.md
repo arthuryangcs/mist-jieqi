@@ -1,5 +1,7 @@
 # 单机 CPU 训练 Mist 19M 和 65M
 
+[直接运行训练好的 CPU 对弈引擎](engine/README.md) · 选择 128 或 256 通道的走法排序模型，编译并校验后即可通过 UCI 对弈。
+
 [多机 CPU 分布式训练](CLUSTER.md) · 自对弈分片、双模型并行、组内梯度同步及断点恢复。
 
 服务器自己生成局面、筛选、训练、保存断点和导出权重。首次运行从 GitHub 和 Python 软件源下载依赖，准备好后可断网运行。无需 GPU、Mac、共享存储或协调服务器，不会回传数据。默认从头训练。
@@ -47,6 +49,6 @@ tail -f cpu-full.log
 | `cpu/runs/full/models/mist-65m.hnn` | 65,220,176 参数，74,519,664 字节 |
 | `cpu/runs/full/models/manifest.json` | 两份导出都通过引擎加载及走子检查后写入的结果清单 |
 
-小规模检查保存在 `cpu/runs/smoke`。本目录只执行训练及导出核验，不会自动修改棋盘默认模型或启动正式对测。网络格式为 JQHNNUE1 加 JQT1THR1，需要支持相应宽度的加载器。
+小规模检查保存在 `cpu/runs/smoke`。`cpu/run.sh` 负责训练和导出核验。网络格式为 JQHNNUE1 加 JQT1THR1，需要支持相应宽度的加载器。
 
-训练入口调用上游的筛选、HNN、量化和序列化代码，特征适配器链接上游 C++ 攻防关系提取器。上游源码、发布包、训练集与模型均留在本地。请遵循仓库的 [GPL 许可](../LICENSE) 和上游的[第三方说明](https://github.com/lxsgx23/AB-JChess/blob/a231caae033a26ebc4a493f3a6e604bc105761f0/THIRD_PARTY_NOTICES.md)。
+训练入口调用上游的筛选、HNN、量化和序列化代码，特征适配器链接上游 C++ 攻防关系提取器。上游源码、发布包、本次训练生成的数据和 HNN 模型均留在本地。请遵循仓库的 [GPL 许可](../LICENSE) 和上游的[第三方说明](https://github.com/lxsgx23/AB-JChess/blob/a231caae033a26ebc4a493f3a6e604bc105761f0/THIRD_PARTY_NOTICES.md)。
