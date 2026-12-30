@@ -8,6 +8,7 @@ if [[ ${1:-} == --policy ]]; then
   s=$2/src
   engine=$2/mist-cpu
   flags+=("-DMIST_POLICY_WIDTH=$3")
+  if [[ ${4:-} == plus ]]; then flags+=(-DMIST_PLUS); fi
 fi
 flags+=(-I"$s")
 shared=(-shared -fPIC)

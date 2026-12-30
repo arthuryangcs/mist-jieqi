@@ -1,0 +1,435 @@
+{
+  "reference": "AB-JChess 2.1",
+  "source": "a231caae033a26ebc4a493f3a6e604bc105761f0",
+  "reference_sha256": "35d4d17f0bd8a014fd0a71c651f1bc3e934098681aab09e7458e5f557a099a31",
+  "hash_mib": [
+    16,
+    16
+  ],
+  "groups": [
+    {
+      "name": "候选复验 Rapid",
+      "command": "go movetime 20",
+      "threads": [
+        1,
+        1
+      ],
+      "start": 3086012041,
+      "pairs": 12000,
+      "options": "",
+      "engine_sha256": "a0d263a8dcc72a92beb4c6df84d0940e301a38f48ec632a404ac43116ae169fa"
+    },
+    {
+      "name": "候选复验 Plus",
+      "command": "go movetime 20",
+      "threads": [
+        1,
+        1
+      ],
+      "start": 3086012041,
+      "pairs": 12000,
+      "options": "MistDepth=2 MistWeight=700 MistLmr=78 MistFull=0 MistLive=2 MistPv=1 ChanceFutPre=0 RevealBonus=17 PartialSlack=65 RaiseWindow=60 RootVerify=2 TtFront=1 LatePack=1 TtHist=6 QsBound=2 Recap=2 RootFocus=10 Rerank=130 DrawPrice=300 HistNegative=180 MarginHead=5 DeltaMargin=300 QsDarkPly=3 LmrDiv=266 RfpMargin=80 HistDiv=6000",
+      "engine_sha256": "591b60d2be11ca568443adaee6fc118deb01335858420a230810294888227415"
+    },
+    {
+      "name": "候选复验 Rapid",
+      "command": "go nodes 8000",
+      "threads": [
+        1,
+        1
+      ],
+      "start": 3086012041,
+      "pairs": 12000,
+      "options": "",
+      "engine_sha256": "a0d263a8dcc72a92beb4c6df84d0940e301a38f48ec632a404ac43116ae169fa"
+    },
+    {
+      "name": "候选复验 Plus",
+      "command": "go nodes 8000",
+      "threads": [
+        1,
+        1
+      ],
+      "start": 3086012041,
+      "pairs": 12000,
+      "options": "MistDepth=2 MistWeight=700 MistLmr=78 MistFull=0 MistLive=2 MistPv=1 ChanceFutPre=0 RevealBonus=17 PartialSlack=65 RaiseWindow=60 RootVerify=2 TtFront=1 LatePack=1 TtHist=6 QsBound=2 Recap=2 RootFocus=10 Rerank=130 DrawPrice=300 HistNegative=180 MarginHead=5 DeltaMargin=300 QsDarkPly=3 LmrDiv=266 RfpMargin=80 HistDiv=6000",
+      "engine_sha256": "591b60d2be11ca568443adaee6fc118deb01335858420a230810294888227415"
+    },
+    {
+      "name": "候选复验 Rapid",
+      "command": "go nodes 2500",
+      "threads": [
+        1,
+        1
+      ],
+      "start": 3086012041,
+      "pairs": 12000,
+      "options": "",
+      "engine_sha256": "a0d263a8dcc72a92beb4c6df84d0940e301a38f48ec632a404ac43116ae169fa"
+    },
+    {
+      "name": "候选复验 Plus",
+      "command": "go nodes 2500",
+      "threads": [
+        1,
+        1
+      ],
+      "start": 3086012041,
+      "pairs": 12000,
+      "options": "MistDepth=2 MistWeight=700 MistLmr=78 MistFull=0 MistLive=2 MistPv=1 ChanceFutPre=0 RevealBonus=17 PartialSlack=65 RaiseWindow=60 RootVerify=2 TtFront=1 LatePack=1 TtHist=6 QsBound=2 Recap=2 RootFocus=10 Rerank=130 DrawPrice=300 HistNegative=180 MarginHead=5 DeltaMargin=300 QsDarkPly=3 LmrDiv=266 RfpMargin=80 HistDiv=6000",
+      "engine_sha256": "591b60d2be11ca568443adaee6fc118deb01335858420a230810294888227415"
+    },
+    {
+      "name": "标准版复验 Rapid",
+      "command": "go movetime 20",
+      "threads": [
+        1,
+        1
+      ],
+      "start": 3110218951,
+      "pairs": 10400,
+      "options": "",
+      "engine_sha256": "a0d263a8dcc72a92beb4c6df84d0940e301a38f48ec632a404ac43116ae169fa"
+    },
+    {
+      "name": "标准版复验 Plus",
+      "command": "go movetime 20",
+      "threads": [
+        1,
+        1
+      ],
+      "start": 3110218951,
+      "pairs": 10400,
+      "options": "",
+      "engine_sha256": "9e18a98a3971e70746b0809e628eabc9c65f9c99a5eb0392ab6871f07bd09427"
+    },
+    {
+      "name": "标准版复验 Rapid",
+      "command": "go nodes 8000",
+      "threads": [
+        1,
+        1
+      ],
+      "start": 3110218951,
+      "pairs": 10400,
+      "options": "",
+      "engine_sha256": "a0d263a8dcc72a92beb4c6df84d0940e301a38f48ec632a404ac43116ae169fa"
+    },
+    {
+      "name": "标准版复验 Plus",
+      "command": "go nodes 8000",
+      "threads": [
+        1,
+        1
+      ],
+      "start": 3110218951,
+      "pairs": 10400,
+      "options": "",
+      "engine_sha256": "9e18a98a3971e70746b0809e628eabc9c65f9c99a5eb0392ab6871f07bd09427"
+    },
+    {
+      "name": "标准版复验 Rapid",
+      "command": "go nodes 2500",
+      "threads": [
+        1,
+        1
+      ],
+      "start": 3110218951,
+      "pairs": 10400,
+      "options": "",
+      "engine_sha256": "a0d263a8dcc72a92beb4c6df84d0940e301a38f48ec632a404ac43116ae169fa"
+    },
+    {
+      "name": "标准版复验 Plus",
+      "command": "go nodes 2500",
+      "threads": [
+        1,
+        1
+      ],
+      "start": 3110218951,
+      "pairs": 10400,
+      "options": "",
+      "engine_sha256": "9e18a98a3971e70746b0809e628eabc9c65f9c99a5eb0392ab6871f07bd09427"
+    },
+    {
+      "name": "标准版复验 Rapid",
+      "command": "go movetime 5",
+      "threads": [
+        1,
+        1
+      ],
+      "start": 3110218951,
+      "pairs": 10400,
+      "options": "",
+      "engine_sha256": "a0d263a8dcc72a92beb4c6df84d0940e301a38f48ec632a404ac43116ae169fa"
+    },
+    {
+      "name": "标准版复验 Plus",
+      "command": "go movetime 5",
+      "threads": [
+        1,
+        1
+      ],
+      "start": 3110218951,
+      "pairs": 10400,
+      "options": "",
+      "engine_sha256": "9e18a98a3971e70746b0809e628eabc9c65f9c99a5eb0392ab6871f07bd09427"
+    },
+    {
+      "name": "1对1线程 Plus",
+      "command": "go movetime 20",
+      "threads": [
+        1,
+        1
+      ],
+      "start": 3148162903,
+      "pairs": 3400,
+      "options": "",
+      "engine_sha256": "9e18a98a3971e70746b0809e628eabc9c65f9c99a5eb0392ab6871f07bd09427"
+    },
+    {
+      "name": "8对1线程 Plus",
+      "command": "go movetime 20",
+      "threads": [
+        8,
+        1
+      ],
+      "start": 3148162903,
+      "pairs": 3400,
+      "options": "SmpVote=1 SmpSkip=2",
+      "engine_sha256": "9e18a98a3971e70746b0809e628eabc9c65f9c99a5eb0392ab6871f07bd09427"
+    },
+    {
+      "name": "8对8线程 Plus",
+      "command": "go movetime 20",
+      "threads": [
+        8,
+        8
+      ],
+      "start": 3148162903,
+      "pairs": 3400,
+      "options": "SmpVote=1 SmpSkip=2",
+      "engine_sha256": "9e18a98a3971e70746b0809e628eabc9c65f9c99a5eb0392ab6871f07bd09427"
+    },
+    {
+      "name": "12对1线程 Plus",
+      "command": "go movetime 20",
+      "threads": [
+        12,
+        1
+      ],
+      "start": 3148162903,
+      "pairs": 3400,
+      "options": "SmpVote=1 SmpSkip=2",
+      "engine_sha256": "9e18a98a3971e70746b0809e628eabc9c65f9c99a5eb0392ab6871f07bd09427"
+    },
+    {
+      "name": "12对12线程 Plus",
+      "command": "go movetime 20",
+      "threads": [
+        12,
+        12
+      ],
+      "start": 3148162903,
+      "pairs": 3400,
+      "options": "SmpVote=1 SmpSkip=2",
+      "engine_sha256": "9e18a98a3971e70746b0809e628eabc9c65f9c99a5eb0392ab6871f07bd09427"
+    },
+    {
+      "name": "硬上限加测 Plus",
+      "command": "go nodes 3000",
+      "threads": [
+        1,
+        1
+      ],
+      "start": 3154043213,
+      "pairs": 24000,
+      "options": "",
+      "engine_sha256": "b49ea6b418a8d5ecaaa53787f486a0d81583e9ac96b241fd23e6ffcba8cdf26e",
+      "reference_sha256": "d6d236b5c9f027431f3328fb500654669402332e41945bc5cbad8e35352ab6a6",
+      "limit": "per-node hard stop"
+    },
+    {
+      "name": "硬上限加测 Plus",
+      "command": "go nodes 3500",
+      "threads": [
+        1,
+        1
+      ],
+      "start": 3154043213,
+      "pairs": 24000,
+      "options": "",
+      "engine_sha256": "b49ea6b418a8d5ecaaa53787f486a0d81583e9ac96b241fd23e6ffcba8cdf26e",
+      "reference_sha256": "d6d236b5c9f027431f3328fb500654669402332e41945bc5cbad8e35352ab6a6",
+      "limit": "per-node hard stop"
+    },
+    {
+      "name": "硬上限加测 Plus",
+      "command": "go nodes 4000",
+      "threads": [
+        1,
+        1
+      ],
+      "start": 3154043213,
+      "pairs": 24000,
+      "options": "",
+      "engine_sha256": "b49ea6b418a8d5ecaaa53787f486a0d81583e9ac96b241fd23e6ffcba8cdf26e",
+      "reference_sha256": "d6d236b5c9f027431f3328fb500654669402332e41945bc5cbad8e35352ab6a6",
+      "limit": "per-node hard stop"
+    },
+    {
+      "name": "硬上限加测 Plus",
+      "command": "go nodes 5000",
+      "threads": [
+        1,
+        1
+      ],
+      "start": 3154043213,
+      "pairs": 24000,
+      "options": "",
+      "engine_sha256": "b49ea6b418a8d5ecaaa53787f486a0d81583e9ac96b241fd23e6ffcba8cdf26e",
+      "reference_sha256": "d6d236b5c9f027431f3328fb500654669402332e41945bc5cbad8e35352ab6a6",
+      "limit": "per-node hard stop"
+    },
+    {
+      "name": "硬上限加测 Plus",
+      "command": "go nodes 6000",
+      "threads": [
+        1,
+        1
+      ],
+      "start": 3154043213,
+      "pairs": 24000,
+      "options": "",
+      "engine_sha256": "b49ea6b418a8d5ecaaa53787f486a0d81583e9ac96b241fd23e6ffcba8cdf26e",
+      "reference_sha256": "d6d236b5c9f027431f3328fb500654669402332e41945bc5cbad8e35352ab6a6",
+      "limit": "per-node hard stop"
+    },
+    {
+      "name": "硬上限复核 Plus",
+      "command": "go nodes 4000",
+      "threads": [
+        1,
+        1
+      ],
+      "start": 3161067451,
+      "pairs": 40000,
+      "options": "",
+      "engine_sha256": "b49ea6b418a8d5ecaaa53787f486a0d81583e9ac96b241fd23e6ffcba8cdf26e",
+      "reference_sha256": "d6d236b5c9f027431f3328fb500654669402332e41945bc5cbad8e35352ab6a6",
+      "limit": "per-node hard stop"
+    },
+    {
+      "name": "硬上限复核 Plus",
+      "command": "go nodes 4500",
+      "threads": [
+        1,
+        1
+      ],
+      "start": 3161067451,
+      "pairs": 40000,
+      "options": "",
+      "engine_sha256": "b49ea6b418a8d5ecaaa53787f486a0d81583e9ac96b241fd23e6ffcba8cdf26e",
+      "reference_sha256": "d6d236b5c9f027431f3328fb500654669402332e41945bc5cbad8e35352ab6a6",
+      "limit": "per-node hard stop"
+    },
+    {
+      "name": "硬上限复验 Rapid",
+      "command": "go nodes 1000",
+      "threads": [
+        1,
+        1
+      ],
+      "start": 3120212048,
+      "pairs": 14400,
+      "options": "DrawPrice=145",
+      "engine_sha256": "7a1721b829f26affeabee31d4210453c303e8ef601e7d1ce51d3130e05d4d326",
+      "reference_sha256": "d6d236b5c9f027431f3328fb500654669402332e41945bc5cbad8e35352ab6a6",
+      "limit": "per-node hard stop"
+    },
+    {
+      "name": "硬上限复验 Plus",
+      "command": "go nodes 1000",
+      "threads": [
+        1,
+        1
+      ],
+      "start": 3120212048,
+      "pairs": 14400,
+      "options": "DrawPrice=145",
+      "engine_sha256": "b49ea6b418a8d5ecaaa53787f486a0d81583e9ac96b241fd23e6ffcba8cdf26e",
+      "reference_sha256": "d6d236b5c9f027431f3328fb500654669402332e41945bc5cbad8e35352ab6a6",
+      "limit": "per-node hard stop"
+    },
+    {
+      "name": "硬上限复验 Rapid",
+      "command": "go nodes 2500",
+      "threads": [
+        1,
+        1
+      ],
+      "start": 3120212048,
+      "pairs": 14400,
+      "options": "",
+      "engine_sha256": "7a1721b829f26affeabee31d4210453c303e8ef601e7d1ce51d3130e05d4d326",
+      "reference_sha256": "d6d236b5c9f027431f3328fb500654669402332e41945bc5cbad8e35352ab6a6",
+      "limit": "per-node hard stop"
+    },
+    {
+      "name": "硬上限复验 Plus",
+      "command": "go nodes 2500",
+      "threads": [
+        1,
+        1
+      ],
+      "start": 3120212048,
+      "pairs": 14400,
+      "options": "",
+      "engine_sha256": "b49ea6b418a8d5ecaaa53787f486a0d81583e9ac96b241fd23e6ffcba8cdf26e",
+      "reference_sha256": "d6d236b5c9f027431f3328fb500654669402332e41945bc5cbad8e35352ab6a6",
+      "limit": "per-node hard stop"
+    },
+    {
+      "name": "硬上限复验 Rapid",
+      "command": "go nodes 8000",
+      "threads": [
+        1,
+        1
+      ],
+      "start": 3120212048,
+      "pairs": 14400,
+      "options": "",
+      "engine_sha256": "7a1721b829f26affeabee31d4210453c303e8ef601e7d1ce51d3130e05d4d326",
+      "reference_sha256": "d6d236b5c9f027431f3328fb500654669402332e41945bc5cbad8e35352ab6a6",
+      "limit": "per-node hard stop"
+    },
+    {
+      "name": "硬上限复验 Plus",
+      "command": "go nodes 8000",
+      "threads": [
+        1,
+        1
+      ],
+      "start": 3120212048,
+      "pairs": 14400,
+      "options": "",
+      "engine_sha256": "b49ea6b418a8d5ecaaa53787f486a0d81583e9ac96b241fd23e6ffcba8cdf26e",
+      "reference_sha256": "d6d236b5c9f027431f3328fb500654669402332e41945bc5cbad8e35352ab6a6",
+      "limit": "per-node hard stop"
+    }
+  ],
+  "models": {
+    "plus": {
+      "mist-rank.bin": "cdf67c25f0a07c0860af46e2b3df53cf4536803f50e78fe9800334326e138b27",
+      "conv.bin": "da8483d1791eb20a53d3294ad33ad65e287c3d3fe7613dd785c3d7a766058edc",
+      "fused.bin": "e738c37bf5d387af77e4ea0772cc75a419ccda44f93013d29f7a684274e08f5e",
+      "abjchess-20261215.nnue": "7a650a6dbc0bc67a96af87b76d4c98046273d3bdd87401823fb5edadc0742ebc",
+      "mist-policy.bin": "fabab1f606336d78173be4a8833d8338202765c37771780987885ec18adeb782"
+    },
+    "rapid": {
+      "mist-rank.bin": "cf7c69c53282488a855dcb97731ba16f1f496eea3297606b6171fb0f1ccda97e",
+      "abjchess-20261215.nnue": "7a650a6dbc0bc67a96af87b76d4c98046273d3bdd87401823fb5edadc0742ebc",
+      "mist-policy.bin": "fabab1f606336d78173be4a8833d8338202765c37771780987885ec18adeb782"
+    }
+  }
+}

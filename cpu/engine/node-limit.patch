@@ -1,0 +1,25 @@
+--- a/search.cpp
++++ b/search.cpp
+@@ -654,5 +654,13 @@
+ #endif
+     void bump() {
+-        nodes.store(nodes.load(std::memory_order_relaxed) + 1, std::memory_order_relaxed);
++        // Mist: stop on the last permitted single-thread search node.
++        const auto before = nodes.load(std::memory_order_relaxed);
++        if (G.nodeLimit && G.nThreads == 1) {
++            const auto limit = uint64_t(G.nodeLimit);
++            if (before < limit) nodes.store(before + 1, std::memory_order_relaxed);
++            if (before + 1 >= limit) G.stop = true;
++        } else {
++            nodes.store(before + 1, std::memory_order_relaxed);
++        }
+ #ifdef JQ_STATS
+         ++g_st.nodesAll;
+--- a/uci.cpp
++++ b/uci.cpp
+@@ -439,4 +439,5 @@
+             try {
+                 const SearchResult r = searcher.go(root, lim, info, false);
++                if (lim.nodes) out("info string visitcount " + std::to_string(r.nodes));
+                 std::string best = r.best == MOVE_NONE ? "0000" : move_str(r.best);
+                 std::string response = "bestmove " + best;

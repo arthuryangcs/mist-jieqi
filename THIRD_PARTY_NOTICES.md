@@ -29,11 +29,11 @@
 
 The project includes its own comparison adapter and synthetic regression/match reports for AB-JChess v0.2d (`fe35d87c7553fd23e8aab3a1dde7e712f286b416`), upstream https://github.com/lxsgx23/AB-JChess. Upstream source is GPL-3.0; no upstream source, executable, object files or NNUE weights are bundled here. The release network has no separately verified redistribution license and is not distributed. Reproduction requiring that opponent must obtain and review the fixed upstream source and network separately under their applicable terms. Generic search ideas in the independent Mist prototypes were implemented in this project; the comparison does not claim model or engine equivalence across platforms.
 
-## AB-JChess 2.1 · CPU 走法排序引擎（2026-12-29）
+## AB-JChess 2.1 · CPU 对弈引擎（2026-12-30）
 
-[`cpu/engine/`](cpu/engine/README.md) 提供基于 [AB-JChess 2.1 固定提交](https://github.com/lxsgx23/AB-JChess/tree/a231caae033a26ebc4a493f3a6e604bc105761f0) 的 GPLv3 补丁和走法排序代码。补丁修改了搜索、HNN 增量更新和 UCI 模型加载。原作者及第三方代码说明见上游 [AUTHORS](https://github.com/lxsgx23/AB-JChess/blob/a231caae033a26ebc4a493f3a6e604bc105761f0/abjchess/AUTHORS)、[第三方声明](https://github.com/lxsgx23/AB-JChess/blob/a231caae033a26ebc4a493f3a6e604bc105761f0/THIRD_PARTY_NOTICES.md) 和 [LICENSE](https://github.com/lxsgx23/AB-JChess/blob/a231caae033a26ebc4a493f3a6e604bc105761f0/LICENSE)。
+[`cpu/engine/`](cpu/engine/README.md) 提供基于 [AB-JChess 2.1 固定提交](https://github.com/lxsgx23/AB-JChess/tree/a231caae033a26ebc4a493f3a6e604bc105761f0) 的 GPLv3 补丁和走法排序代码。补丁修改了搜索、HNN 增量更新和 UCI 模型加载。Plus、Rapid 和 Fast 还记录根节点搜索轨迹并对候选走法重排。`node-limit.patch` 使单线程对照的双方都能逐节点检查上限。原作者及第三方代码说明见上游 [AUTHORS](https://github.com/lxsgx23/AB-JChess/blob/a231caae033a26ebc4a493f3a6e604bc105761f0/abjchess/AUTHORS)、[第三方声明](https://github.com/lxsgx23/AB-JChess/blob/a231caae033a26ebc4a493f3a6e604bc105761f0/THIRD_PARTY_NOTICES.md) 和 [LICENSE](https://github.com/lxsgx23/AB-JChess/blob/a231caae033a26ebc4a493f3a6e604bc105761f0/LICENSE)。
 
-构建脚本从上游按固定版本取得源码和[评估权重](https://github.com/lxsgx23/AB-JChess/releases/tag/AB-JChess-20261215)，在本地校验并编译。`models/cpu/` 中的两份排序权重由本项目使用合成自对弈局面和搜索选招训练，随本仓库的 [GPLv3 许可](LICENSE) 发布。上游的评估权重由其原发布方提供。
+构建脚本从上游按固定版本取得源码和[评估权重](https://github.com/lxsgx23/AB-JChess/releases/tag/AB-JChess-20261215)，在本地校验并编译。`models/cpu/` 中的走法排序、候选重排、卷积和走法比较权重由本项目使用合成自对弈局面及搜索结果训练，随本仓库的 [GPLv3 许可](LICENSE) 发布。上游的评估权重由其原发布方提供。
 
 ## Independent self-play value experiment (2026-11-08)
 

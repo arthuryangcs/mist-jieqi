@@ -1,6 +1,6 @@
 # 单机 CPU 训练 Mist 19M 和 65M
 
-[直接运行训练好的 CPU 对弈引擎](engine/README.md) · 选择 128 或 256 通道的走法排序模型，编译并校验后即可通过 UCI 对弈。
+[直接运行训练好的 CPU 对弈引擎](engine/README.md) · 构建 Plus、Rapid、Fast 或原有的 128、256 通道版。Plus 和 Rapid 支持单线程逐节点限额。
 
 [多机 CPU 分布式训练](CLUSTER.md) · 自对弈分片、双模型并行、组内梯度同步及断点恢复。
 

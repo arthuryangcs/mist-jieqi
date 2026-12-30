@@ -1,0 +1,36 @@
+{
+  "engine": "Mist Jieqi Plus",
+  "reference": "AB-JChess 2.1",
+  "base_commit": "a231caae033a26ebc4a493f3a6e604bc105761f0",
+  "sha256": {
+    "referee": "40921f706758e3b4b76dc1ba0b03830cc4309116d6f77f64388eaf0004ff0744",
+    "ab-cpu": "35d4d17f0bd8a014fd0a71c651f1bc3e934098681aab09e7458e5f557a099a31",
+    "abjchess-20261215.nnue": "7a650a6dbc0bc67a96af87b76d4c98046273d3bdd87401823fb5edadc0742ebc",
+    "mist-cpu-linux": "9e18a98a3971e70746b0809e628eabc9c65f9c99a5eb0392ab6871f07bd09427",
+    "mist-policy.bin": "fabab1f606336d78173be4a8833d8338202765c37771780987885ec18adeb782",
+    "mist-rank.bin": "cdf67c25f0a07c0860af46e2b3df53cf4536803f50e78fe9800334326e138b27",
+    "conv.bin": "da8483d1791eb20a53d3294ad33ad65e287c3d3fe7613dd785c3d7a766058edc",
+    "fused.bin": "e738c37bf5d387af77e4ea0772cc75a419ccda44f93013d29f7a684274e08f5e"
+  },
+  "threads_per_side": 1,
+  "hash_MiB_per_side": 16,
+  "referee": "Each pair shares a CPU core. The engines move in turn. Ponder is off.",
+  "budgets_ms": [
+    100,
+    500,
+    1000,
+    3000
+  ],
+  "time_command": "go movetime <budget_ms>",
+  "timing": "Wall time from sending position and history to receipt of bestmove, divided by the number of searches.",
+  "seed_scheme": "mt19937_64 with libstdc++ shuffle, same hidden deal and 0 to 8 random plies across all budgets and both colours.",
+  "first_seed": 3400157281,
+  "last_seed": 3400163720,
+  "opening_pairs": 6440,
+  "win": "wins / all games",
+  "score": "(wins + draws / 2) / all games",
+  "interval": "Mean of the two results per seed. 95% intervals use 1.96 times the standard error across seeds. Changes use the same seeds at each budget.",
+  "environment": "Linux x86-64",
+  "hosts": 40,
+  "verify": "Run python3 ../check.py from this directory."
+}

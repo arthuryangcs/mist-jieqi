@@ -1,4 +1,4 @@
-"""Build and verify the two released CPU move policies, without a training environment."""
+"""Build and verify a standalone CPU engine without a training environment."""
 import argparse
 import fcntl
 import hashlib
@@ -14,32 +14,54 @@ HERE = Path(__file__).resolve().parent
 CPU = HERE.parent
 RUNTIME = CPU / ".runtime"
 TEACHER = "abjchess-20261215.nnue"
-# SHA-256 of the expanded policy and of the 512 reference search results.
+# SHA-256 of each expanded model. All reranking profiles share the original 128-channel policy.
+WEIGHTS = {
+    "mist-policy-128": "fabab1f606336d78173be4a8833d8338202765c37771780987885ec18adeb782",
+    "mist-policy-256": "43657d7169cee06997a69ab2f83e8f2771b2773b1c7cd461d617152f560bdae1",
+    "mist-rank-rapid": "cf7c69c53282488a855dcb97731ba16f1f496eea3297606b6171fb0f1ccda97e",
+    "mist-rank-fast": "756cfa6a97bdd0d0cff5e8079806a1ce771a84046b90bc7c87bdbe8278189a53",
+    "mist-rank-plus": "cdf67c25f0a07c0860af46e2b3df53cf4536803f50e78fe9800334326e138b27",
+    "mist-plus-conv": "da8483d1791eb20a53d3294ad33ad65e287c3d3fe7613dd785c3d7a766058edc",
+    "mist-plus-fused": "e738c37bf5d387af77e4ea0772cc75a419ccda44f93013d29f7a684274e08f5e",
+}
+# Best move, depth, score and node count on the same 512 public positions.
 CHECKS = {
-    "128": (
-        "fabab1f606336d78173be4a8833d8338202765c37771780987885ec18adeb782",
-        "d3d46cd90846d35bbef92cdc5dc49ea13343d00c9e045a2045d9501b1283e2ce",
-    ),
-    "256": (
-        "43657d7169cee06997a69ab2f83e8f2771b2773b1c7cd461d617152f560bdae1",
-        "601044a57b88c84aedd2fe29ec400cdf54ed1f6de7307f2c13b1c2290423f858",
-    ),
+    "128": "d3d46cd90846d35bbef92cdc5dc49ea13343d00c9e045a2045d9501b1283e2ce",
+    "256": "601044a57b88c84aedd2fe29ec400cdf54ed1f6de7307f2c13b1c2290423f858",
+    "rapid": "a5e67e2ec20674d36bccba635f900f0a3a8c3d7d9f4734a9ff5704f981367039",
+    "rapid-strict": "41e740748c50da9ad84ce8fa37a07df38215dc3a258f04b8d49976257f8ac99d",
+    "fast": "94ce6f284377af3e19d9ebba541e5d4e26fbe08323877830f273e2617784e84f",
+    "plus": "4fd44e2bd0d43a30c29ee3a6cd57e717771ccb0c7c76d5f76aa353e3bc3324ed",
+    "plus-strict": "bc5dc1d23459cd5554e8e67a6106f785f353b044421b0dbb8c41c5d83d02b89c",
 }
 
 
-def verify(executable, expected):
+def unpack(model, target):
+    path = CPU.parent / "models" / "cpu" / f"{model}.bin.xz"
+    with lzma.open(path, "rb") as src, target.open("wb") as dst:
+        shutil.copyfileobj(src, dst)
+    if hashlib.sha256(target.read_bytes()).hexdigest() != WEIGHTS[model]:
+        raise RuntimeError(f"Incorrect model checksum for {path}")
+
+
+def verify(executable, expected, *, fast=False, strict=False):
     def send(command):
         engine.stdin.write(command + "\n")
         engine.stdin.flush()
 
     def wait_for(prefix):
         info = None
+        visits = None
         for line in engine.stdout:
             if line.startswith(("info string ERROR", "info string bad ", "info string invalid")):
                 raise RuntimeError(line.rstrip())
             if line.startswith("info depth "):
                 info = line.split()
+            if line.startswith("info string visitcount "):
+                visits = int(line.split()[-1])
             if line.startswith(prefix):
+                if strict and prefix == "bestmove " and (visits is None or not 0 < visits <= 8000):
+                    raise RuntimeError(f"Invalid single-thread node count: {visits}")
                 return line.split(), info
         raise RuntimeError(f"Engine stopped before {prefix}")
 
@@ -51,6 +73,9 @@ def verify(executable, expected):
         wait_for("uciok")
         send("setoption name Threads value 1")
         send("setoption name Hash value 16")
+        if fast:
+            send("setoption name DrawPrice value 145")
+            send("setoption name Rerank value 115")
         send("isready")
         wait_for("readyok")
         for fen in positions:
@@ -79,40 +104,54 @@ def verify(executable, expected):
     print(f"Verified 512 positions at 8000 nodes, SHA-256 {digest}")
 
 
-def build(width):
-    policy_hash, search_hash = CHECKS[width]
-    model = CPU.parent / "models" / "cpu" / f"mist-policy-{width}.bin.xz"
-    destination = RUNTIME / f"mist-{width}"
+def build(profile, strict=False):
+    variant = profile + ("-strict" if strict else "")
+    expected = CHECKS[variant]
+    width = "256" if profile == "256" else "128"
+    destination = RUNTIME / f"mist-{variant}"
+    models = {"mist-policy.bin": f"mist-policy-{width}"}
+    patches = ["ab-jchess.patch"]
+    headers = ["policy.h", "tactics.h"]
+    if profile in ("rapid", "fast", "plus"):
+        models["mist-rank.bin"] = f"mist-rank-{profile}"
+        headers.extend(["trace.h", "rerank.h"])
+        patches.append("rerank.patch")
+    if profile == "plus":
+        models.update({"conv.bin": "mist-plus-conv", "fused.bin": "mist-plus-fused"})
+        headers.extend(["rootcnn.h", "fused.h"])
+    if strict:
+        patches.append("node-limit.patch")
+
     with tempfile.TemporaryDirectory(dir=RUNTIME) as temp:
         stage = Path(temp)
-        policy = stage / "mist-policy.bin"
-        with lzma.open(model) as src, policy.open("wb") as dst:
-            shutil.copyfileobj(src, dst)
-        if hashlib.sha256(policy.read_bytes()).hexdigest() != policy_hash:
-            raise RuntimeError(f"Incorrect model checksum for {model}")
-
+        for name, model in models.items():
+            unpack(model, stage / name)
         subprocess.run(["bash", CPU / "setup.sh", "--sources-only"], check=True)
         shutil.copyfile(RUNTIME / TEACHER, stage / TEACHER)
         source = stage / "src"
         shutil.copytree(RUNTIME / "ab" / "abjchess" / "src", source)
-        subprocess.run(["git", "apply", HERE / "ab-jchess.patch"], cwd=source, check=True)
-        for header in ("policy.h", "tactics.h"):
+        for patch in patches:
+            subprocess.run(["git", "apply", HERE / patch], cwd=source, check=True)
+        for header in headers:
             shutil.copyfile(HERE / header, source / header)
-        subprocess.run(["bash", CPU / "build.sh", "--policy", stage, width], check=True)
-        verify(stage / "mist-cpu", search_hash)
+        subprocess.run(["bash", CPU / "build.sh", "--policy", stage, width, profile], check=True)
+        verify(stage / "mist-cpu", expected, fast=profile == "fast", strict=strict)
 
-        # Keep the previous executable available until the new build passes verification.
+        # Publish the executable last, after validating the entire set of weights.
         destination.mkdir(exist_ok=True)
-        for name in (TEACHER, policy.name, "mist-cpu"):
+        for name in (TEACHER, *models, "mist-cpu"):
             os.replace(stage / name, destination / name)
     print(destination / "mist-cpu")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("width", nargs="?", choices=CHECKS, default="128")
+    parser.add_argument("profile", nargs="?", choices=("128", "256", "rapid", "fast", "plus"), default="128")
+    parser.add_argument("--strict", action="store_true", help="Stop on the last permitted single-thread node")
     args = parser.parse_args()
+    if args.strict and args.profile not in ("rapid", "plus"):
+        parser.error("--strict requires the rapid or plus profile")
     RUNTIME.mkdir(exist_ok=True)
     with (RUNTIME / "policy-build.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        build(args.width)
+        build(args.profile, args.strict)
